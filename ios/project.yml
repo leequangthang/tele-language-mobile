@@ -30,15 +30,12 @@ targets:
       - path: TeleLanguageApp/WebBundle
         type: folder
         buildPhase: resources
-    info:
-      path: TeleLanguageApp/Info.plist
-    entitlements:
-      path: TeleLanguageApp/TeleLanguageApp.entitlements
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.leequangthang.telelanguage
         TARGETED_DEVICE_FAMILY: "1,2"
         INFOPLIST_FILE: TeleLanguageApp/Info.plist
+        CODE_SIGN_ENTITLEMENTS: TeleLanguageApp/TeleLanguageApp.entitlements
     dependencies:
       - target: TeleLanguageSafariExtension
         embed: true
@@ -86,15 +83,12 @@ targets:
         buildPhase: resources
       - path: TeleLanguageSafariExtension/Resources/styles_injected.css
         buildPhase: resources
-    info:
-      path: TeleLanguageSafariExtension/Info.plist
-    entitlements:
-      path: TeleLanguageSafariExtension/TeleLanguageSafariExtension.entitlements
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.leequangthang.telelanguage.SafariExtension
         TARGETED_DEVICE_FAMILY: "1,2"
         INFOPLIST_FILE: TeleLanguageSafariExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: TeleLanguageSafariExtension/TeleLanguageSafariExtension.entitlements
     dependencies:
       - sdk: SafariServices.framework
 
@@ -107,12 +101,9 @@ targets:
         excludes:
           - "Info.plist"
           - "*.entitlements"
-    info:
-      path: TeleLanguageActionExtension/Info.plist
-    entitlements:
-      path: TeleLanguageActionExtension/TeleLanguageActionExtension.entitlements
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.leequangthang.telelanguage.ActionExtension
         TARGETED_DEVICE_FAMILY: "1,2"
         INFOPLIST_FILE: TeleLanguageActionExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: TeleLanguageActionExtension/TeleLanguageActionExtension.entitlements

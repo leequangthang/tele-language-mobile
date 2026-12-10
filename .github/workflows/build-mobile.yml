@@ -87,6 +87,12 @@ jobs:
         working-directory: ios
         run: xcodegen generate
 
+      - name: Verify Info.plist Integrity Before Compile
+        run: |
+          plutil -p ios/TeleLanguageApp/Info.plist | grep -q "UILaunchScreen"
+          plutil -p ios/TeleLanguageSafariExtension/Info.plist | grep -q "NSExtension"
+          plutil -p ios/TeleLanguageActionExtension/Info.plist | grep -q "NSExtension"
+
       - name: Build Unsigned iOS App & Extensions for Sideloading
         run: |
           xcodebuild -project ios/TeleLanguage.xcodeproj \
@@ -108,39 +114,45 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
-      - name: Ad-Hoc Sign App & Extensions with App Group Entitlements and Package IPA
+      - name: Package Full IPA & Sideloadly Free-Apple-ID IPA
         run: |
           APP_PATH=$(find ios/build -name "TeleLanguageApp.app" -type d | head -n 1)
           if [ -z "$APP_PATH" ]; then
             echo "TeleLanguageApp.app not found!"
             exit 1
           fi
-          rm -rf ios/ipa_stage
-          mkdir -p ios/ipa_stage/Payload
-          cp -R "$APP_PATH" ios/ipa_stage/Payload/
-          STAGE_APP="ios/ipa_stage/Payload/TeleLanguageApp.app"
-          test -f "$STAGE_APP/PlugIns/TeleLanguageSafariExtension.appex/manifest.json"
-          if [ -d "$STAGE_APP/PlugIns/TeleLanguageSafariExtension.appex" ]; then
-            codesign --force --sign - --timestamp=none \
-              --entitlements ios/TeleLanguageSafariExtension/TeleLanguageSafariExtension.entitlements \
-              "$STAGE_APP/PlugIns/TeleLanguageSafariExtension.appex"
-          fi
-          if [ -d "$STAGE_APP/PlugIns/TeleLanguageActionExtension.appex" ]; then
-            codesign --force --sign - --timestamp=none \
-              --entitlements ios/TeleLanguageActionExtension/TeleLanguageActionExtension.entitlements \
-              "$STAGE_APP/PlugIns/TeleLanguageActionExtension.appex"
-          fi
+
+          rm -rf ios/ipa_stage_full
+          mkdir -p ios/ipa_stage_full/Payload
+          cp -R "$APP_PATH" ios/ipa_stage_full/Payload/
+          STAGE_FULL="ios/ipa_stage_full/Payload/TeleLanguageApp.app"
+          test -f "$STAGE_FULL/PlugIns/TeleLanguageSafariExtension.appex/manifest.json"
+          plutil -p "$STAGE_FULL/PlugIns/TeleLanguageSafariExtension.appex/Info.plist" | grep -q "NSExtension"
+          plutil -p "$STAGE_FULL/PlugIns/TeleLanguageActionExtension.appex/Info.plist" | grep -q "NSExtension"
+          codesign --force --sign - --timestamp=none \
+            --entitlements ios/TeleLanguageSafariExtension/TeleLanguageSafariExtension.entitlements \
+            "$STAGE_FULL/PlugIns/TeleLanguageSafariExtension.appex"
+          codesign --force --sign - --timestamp=none \
+            --entitlements ios/TeleLanguageActionExtension/TeleLanguageActionExtension.entitlements \
+            "$STAGE_FULL/PlugIns/TeleLanguageActionExtension.appex"
           codesign --force --sign - --timestamp=none \
             --entitlements ios/TeleLanguageApp/TeleLanguageApp.entitlements \
-            "$STAGE_APP"
-          cd ios/ipa_stage
-          zip -qry ../../Tele-Language-v1.2-iOS.ipa Payload
+            "$STAGE_FULL"
+          (cd ios/ipa_stage_full && zip -qry ../../Tele-Language-v1.2-iOS.ipa Payload)
 
-      - name: Upload iOS IPA to Actions Artifacts
+          rm -rf ios/ipa_stage_sideload
+          mkdir -p ios/ipa_stage_sideload/Payload
+          cp -R "$APP_PATH" ios/ipa_stage_sideload/Payload/
+          STAGE_LITE="ios/ipa_stage_sideload/Payload/TeleLanguageApp.app"
+          rm -rf "$STAGE_LITE/PlugIns"
+          codesign --force --sign - --timestamp=none "$STAGE_LITE"
+          (cd ios/ipa_stage_sideload && zip -qry ../../Tele-Language-v1.2-iOS-Sideloadly.ipa Payload)
+
+      - name: Upload iOS IPAs to Actions Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Tele-Language-v1.2-iOS-IPA
-          path: Tele-Language-v1.2-iOS.ipa
+          path: Tele-Language-v1.2-iOS*.ipa
           retention-days: 90
 
   publish-release:
@@ -168,8 +180,9 @@ jobs:
           name: "Tele Language Mobile v1.2 (Build 6.0.5 — Android .APK & iOS .IPA)"
           body: |
             ### Tele Language Mobile v1.2 (Build 6.0.5 — Stability & Release Edition)
-            - **Android**: Chạm trực tiếp vào **`Tele-Language-v1.2-Android.apk`** bên dưới để tải về điện thoại Android và cài đặt ngay.
-            - **iOS / iPadOS**: Tải **`Tele-Language-v1.2-iOS.ipa`** và cài vào iPhone/iPad qua **Sideloadly** hoặc **AltStore**.
+            - **Android**: Tải **`Tele-Language-v1.2-Android.apk`** và chạm cài đặt ngay.
+            - **iOS / iPadOS (Apple ID miễn phí qua Sideloadly / AltStore — khuyên dùng 1 chạm)**: Tải **`Tele-Language-v1.2-iOS-Sideloadly.ipa`** và bấm **Start** trong Sideloadly.
+            - **iOS / iPadOS (Bản Full kèm Safari Web Extension + Action Extension)**: Tải **`Tele-Language-v1.2-iOS.ipa`**.
           files: |
             Tele-Language-v1.2-*.*
           prerelease: false
