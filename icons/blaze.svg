@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="blazeClay" x1="64" y1="12" x2="64" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFA928"/>
+      <stop offset="55%" stop-color="#FF6D2E"/>
+      <stop offset="100%" stop-color="#FF4B4B"/>
+    </linearGradient>
+    <radialGradient id="blazeCore" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#FFD452" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FF4B4B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M65 13C69 27 83 35 86 50C91 45 95 39 95 33C104 43 108 57 106 72C104 94 86 110 64 110C42 110 23 94 22 71C21 55 28 41 37 33C36 40 39 46 44 49C45 33 57 22 65 13Z" fill="url(#blazeClay)"/>
+  <path d="M65 13C69 27 83 35 86 50C91 45 95 39 95 33C104 43 108 57 106 72C104 94 86 110 64 110C42 110 23 94 22 71C21 55 28 41 37 33C36 40 39 46 44 49C45 33 57 22 65 13Z" fill="url(#blazeCore)"/>
+  <rect x="29" y="53" width="31" height="20" rx="6" fill="#171922"/>
+  <rect x="68" y="53" width="31" height="20" rx="6" fill="#171922"/>
+  <rect x="57" y="57" width="14" height="5" rx="2" fill="#171922"/>
+  <path d="M35 56H41L37 69H33L35 56Z" fill="#FFFFFF" opacity="0.78"/>
+  <path d="M74 56H80L76 69H72L74 56Z" fill="#FFFFFF" opacity="0.78"/>
+  <ellipse cx="64" cy="83" rx="4.2" ry="5.2" fill="#46120E"/>
+  <g transform="translate(88, 76)">
+    <circle cx="10" cy="12" r="9.5" fill="#FFB338" stroke="#C8461C" stroke-width="2"/>
+    <circle cx="9" cy="12" r="3.6" fill="#FF6433" stroke="#9B2C12" stroke-width="1.8"/>
+    <rect x="4" y="-3" width="4" height="9" rx="2" fill="#FFC14D" stroke="#C8461C" stroke-width="1.2"/>
+    <rect x="9" y="-5" width="4" height="10" rx="2" fill="#FFC14D" stroke="#C8461C" stroke-width="1.2"/>
+    <rect x="14" y="-3" width="4" height="9" rx="2" fill="#FFC14D" stroke="#C8461C" stroke-width="1.2"/>
+  </g>
+</svg>

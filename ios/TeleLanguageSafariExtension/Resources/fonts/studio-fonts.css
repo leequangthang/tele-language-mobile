@@ -1,0 +1,154 @@
+/* =========================================================================
+   Tele Language v5.4 Studio Edition — Offline Vietnamese & 44-IPA Font Suite
+   100% Vietnamese Stacked-Diacritic Safe + Complete IPA Phonetic Glyphs
+   ========================================================================= */
+
+@font-face {
+  font-family: "Public Sans";
+  src: local("Public Sans Regular"), local("PublicSans-Regular"),
+       url("Inter-Regular.otf") format("opentype"),
+       url("NotoSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: local("Public Sans Italic"), local("PublicSans-Italic"),
+       url("Inter-Italic.otf") format("opentype"),
+       url("NotoSans-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: local("Public Sans Medium"), local("PublicSans-Medium"),
+       url("Inter-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: local("Public Sans SemiBold"), local("PublicSans-SemiBold"),
+       url("Inter-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: local("Public Sans Bold"), local("PublicSans-Bold"),
+       url("Inter-Bold.otf") format("opentype"),
+       url("NotoSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: local("Public Sans ExtraBold"), local("PublicSans-ExtraBold"),
+       url("Inter-ExtraBold.otf") format("opentype");
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: local("Plus Jakarta Sans Medium"), local("PlusJakartaSans-Medium"),
+       url("InterDisplay-Medium.otf") format("opentype"),
+       url("NotoSansDisplay-Regular.ttf") format("truetype");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: local("Plus Jakarta Sans SemiBold"), local("PlusJakartaSans-SemiBold"),
+       url("InterDisplay-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: local("Plus Jakarta Sans Bold"), local("PlusJakartaSans-Bold"),
+       url("InterDisplay-Bold.otf") format("opentype"),
+       url("NotoSansDisplay-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: local("Plus Jakarta Sans ExtraBold"), local("PlusJakartaSans-ExtraBold"),
+       url("InterDisplay-ExtraBold.otf") format("opentype");
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: local("Inter Regular"), local("Inter-Regular"),
+       url("Inter-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: local("Inter Medium"), local("Inter-Medium"),
+       url("Inter-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: local("Inter SemiBold"), local("Inter-SemiBold"),
+       url("Inter-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: local("Inter Bold"), local("Inter-Bold"),
+       url("Inter-Bold.otf") format("opentype");
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tele IPA Sans";
+  src: url("NotoSans-Regular.ttf") format("truetype");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tele IPA Sans";
+  src: url("NotoSans-Bold.ttf") format("truetype");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tele Studio Mono";
+  src: local("JetBrains Mono"), url("NotoSansMono-Regular.ttf") format("truetype");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tele Studio Mono";
+  src: local("JetBrains Mono Bold"), url("NotoSansMono-Bold.ttf") format("truetype");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-world="studio-indigo" data-sb-tone="light" data-paper="matte" data-framed="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="icons/icon48.png" />
+  <title>Tele Language v1.2 — Stability &amp; Release Edition</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="fonts/studio-fonts.css" />
+  <link rel="stylesheet" href="flashcards.css" />
+  <link rel="stylesheet" href="studio_motion.css" />
+</head>
+<body>
+  <div id="outerAmbientBackdrop" class="outer-ambient-backdrop" aria-hidden="true">
+    <div class="outer-ambient-pattern"></div>
+    <div class="outer-ambient-dim"></div>
+  </div>
+
+  <div id="appLayout" class="app-layout">
+    <!-- LEFT COLLAPSIBLE SIDEBAR (Midnight Indigo #0D1021 — Streamlined 5 Pillars) -->
+    <aside id="leftSidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div id="brandHomeTrigger" class="sb-brand" role="button" tabindex="0" title="Về mục Hôm nay" aria-label="Về mục Hôm nay Tele Language">
+          <div id="sbMascotMount" class="sb-logo-glow">
+            <img src="icons/icon48.png" alt="Tele Language" class="sb-logo-img" />
+          </div>
+          <div class="sb-brand-text hide-on-collapse">
+            <span id="sbPlaqueTitle" class="sb-title">Tele Language</span>
+            <span id="sbLangSubLabel" class="sb-ver">v1.2 Release</span>
+          </div>
+        </div>
+        <button id="collapseSidebarBtn" class="sb-collapse-btn" type="button" title="Thu gọn / Mở rộng thanh bên" aria-label="Thu gọn hoặc mở rộng thanh bên">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 15L7.5 10L12.5 5"/></svg>
+        </button>
+        <button id="mobileDrawerCloseBtn" class="sb-mobile-close-btn" type="button" title="Đóng menu" aria-label="Đóng menu điều hướng">✕</button>
+      </div>
+
+      <div class="sidebar-scroll-body">
+      <!-- Compact Streak & XP Card -->
+      <div class="sb-streak-card hide-on-collapse">
+        <div class="sb-section-head">
+          <div class="sb-streak-title-wrap">
+            <span id="sbStreakMascotMount" class="sb-streak-mascot-slot"></span>
+            <span>Chuỗi ngày học</span>
+          </div>
+          <strong id="streakTotalBadge" class="emerald-text">0 ngày</strong>
+        </div>
+        <div id="weekStarsRow" class="week-stars-row"></div>
+        <div class="sb-xp-mini-bar">
+          <div class="sb-xp-labels">
+            <span id="sbLevelText">Level 1</span>
+            <span id="sbXpText">0 / 100 XP</span>
+          </div>
+          <div class="sb-xp-track"><div id="sbXpFill" class="sb-xp-fill" style="width:10%;"></div></div>
+        </div>
+      </div>
+
+      <!-- 5-Language SVG Flag Switcher in Sidebar -->
+      <div class="sb-level-box sb-flag-box hide-on-collapse">
+        <div class="sb-mini-label">Không gian Ngôn ngữ</div>
+        <div id="sbLanguageFlagMount" class="sb-lang-flag-mount"></div>
+      </div>
+
+      <!-- Dynamic Level Quick Filter -->
+      <div class="sb-level-box hide-on-collapse">
+        <div id="sbLevelFilterHeading" class="sb-mini-label">Lọc cấp độ</div>
+        <div id="sidebarCefrPills" class="sb-cefr-pills">
+          <button type="button" class="sb-cefr-btn active" data-cefr="ALL">Tất cả</button>
+          <button type="button" class="sb-cefr-btn" data-cefr="A2">A1–A2</button>
+          <button type="button" class="sb-cefr-btn" data-cefr="B1">B1</button>
+          <button type="button" class="sb-cefr-btn" data-cefr="B2">B2</button>
+          <button type="button" class="sb-cefr-btn" data-cefr="C1">C1</button>
+        </div>
+      </div>
+
+      <!-- 5 STREAMLINED PILLARS (Zero Clutter) -->
+      <nav id="sidebarNavMenu" class="sb-nav" aria-label="5 Trụ cột học tập chính">
+        <div class="sb-nav-group-lbl hide-on-collapse">KHÔNG GIAN HỌC TẬP</div>
+
+        <button type="button" class="sb-nav-item active" data-pillar="today" data-nav="session" data-tooltip="1. Hôm nay (Ctrl+H)">
+          <span class="sb-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+          </span>
+          <span class="sb-nav-label hide-on-collapse">Hôm nay</span>
+          <span id="navSessionBadge" class="sb-count-pill hide-on-collapse">0/6</span>
+        </button>
+
+        <button type="button" class="sb-nav-item" data-pillar="skills" data-nav="courses" data-tooltip="2. Khoá học & Kỹ năng (Ctrl+L)">
+          <span class="sb-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg>
+          </span>
+          <span class="sb-nav-label hide-on-collapse">Khoá học &amp; Kỹ năng</span>
+          <span class="sb-micro-tag hot hide-on-collapse">HOT</span>
+        </button>
+
+        <button type="button" class="sb-nav-item" data-pillar="vocab_ipa" data-nav="dashboard" data-tooltip="3. Từ vựng & Phát âm IPA (Ctrl+I)">
+          <span class="sb-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg>
+          </span>
+          <span id="navVocabPillarLabel" class="sb-nav-label hide-on-collapse">Từ vựng &amp; Phát âm</span>
+          <span id="navVocabBadge" class="sb-count-pill hide-on-collapse">0</span>
+        </button>
+
+        <button type="button" class="sb-nav-item" data-pillar="library" data-nav="books" data-tooltip="4. Đọc Song ngữ & Video lưu (Ctrl+O)">
+          <span class="sb-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3.5"/><polygon points="10 8.5 16.2 12 10 15.5 10 8.5"/></svg>
+          </span>
+          <span class="sb-nav-label hide-on-collapse">Đọc &amp; Video lưu</span>
+          <span id="navVideosBadge" class="sb-count-pill hide-on-collapse">0</span>
+        </button>
+
+        <button type="button" class="sb-nav-item" data-pillar="atlas" data-nav="atlas" data-tooltip="5. Bản đồ Khám phá Thông minh (Ctrl+M)">
+          <span class="sb-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.6 12h18.8"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19z"/></svg>
+          </span>
+          <span class="sb-nav-label hide-on-collapse">Bản đồ Khám phá</span>
+        </button>
+
+        <button type="button" class="sb-nav-item" data-pillar="settings" data-nav="myspace" data-tooltip="6. Cài đặt & Cá nhân hoá">
+          <span class="sb-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          <span class="sb-nav-label hide-on-collapse">Cài đặt</span>
+        </button>
+      </nav>
+
+      <!-- QUICK PRACTICE & SMART MISTAKE NOTEBOOK STRIP -->
+      <div id="sbQuickPracticeBox" class="sb-quick-practice-box hide-on-collapse">
+        <button type="button" id="sbQuickDictationBtn" class="sb-quick-link-btn" title="Mở nhanh Phòng Nghe Chép &amp; Shadowing 2 Cột">
+          <span>🎧 Nghe chép chính tả</span>
+          <span class="sb-micro-tag new">MỚI</span>
+        </button>
+        <button type="button" id="sbQuickMistakesBtn" class="sb-quick-link-btn" title="Mở Sổ Lỗi Thông Minh 2.0 &amp; Bài ôn 3 phút">
+          <span>📓 Sổ lỗi của tôi</span>
+          <span id="navMistakesBadge" class="sb-quick-count">0</span>
+        </button>
+      </div>
+
+      <footer class="sb-footer">
+        <div class="sb-dev-card">
+          <div class="sb-dev-row">
+            <div class="sb-dev-avatar" title="Lee Quang Thang — thang13108@gmail.com">LT</div>
+            <div class="sb-dev-meta hide-on-collapse">
+              <div class="sb-dev-name">Lee Quang Thang</div>
+              <div class="sb-dev-mail">thang13108@gmail.com</div>
+            </div>
+          </div>
+          <div class="sb-dev-btns hide-on-collapse">
+            <button id="sbCopyEmailBtn" type="button" class="sb-mini-btn">Sao chép Email</button>
+            <button id="sbSendFeedbackBtn" type="button" class="sb-mini-btn emerald">Góp ý</button>
+          </div>
+        </div>
+      </footer>
+      </div>
+    </aside>
+
+    <!-- MAIN FULL-BLEED STUDIO WORKSPACE -->
+    <div class="main-workspace">
+      <!-- CLEAN 1-ROW MINIMALIST TOP BAR (58px–62px, Zero Duplicate Language Switcher!) -->
+      <header class="top-bar tele-v52-topbar">
+        <div class="top-bar-left">
+          <div class="search-box-wrap" id="globalSearchBoxWrap">
+            <svg class="search-icon-svg" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6"/><line x1="13.5" y1="13.5" x2="17.5" y2="17.5"/></svg>
+            <input type="text" id="globalSearchInput" class="search-input" autocomplete="off" placeholder="Tra nhanh từ điển, IPA hoặc gõ lệnh..." />
+            <kbd class="search-kbd-hint" aria-hidden="true">/</kbd>
+            <div id="globalInstantLookupPopover" class="tele-instant-lookup-popover hidden" role="dialog" aria-label="Tra từ điển tức thì và chuyển nhanh phân hệ"></div>
+          </div>
+        </div>
+
+        <div class="top-bar-actions">
+          <button id="topCloudAccountBtn" type="button" class="outline-action-btn" title="Tài khoản & Đồng bộ Đám mây tự động">☁ Tài khoản</button>
+          <button id="openRoadmapModalBtn" type="button" class="outline-action-btn tele-roadmap-top-btn" title="Cấp độ CEFR & Lộ trình Tiếng Anh hiện tại">CEFR A2–B1 · Giao tiếp</button>
+          <button id="sessionTimerPill" type="button" class="shortcut-status-badge smart-timer-top-pill" title="Bấm để mở Đồng hồ Học &amp; Nghỉ thông minh">
+            <span class="live-dot" id="sessionTimerDot"></span>
+            <span id="sessionTimerText">📚 15:00</span>
+          </button>
+          <div id="shortcutStatusBadge" class="hidden"><span id="shortcutBadgeText">Alt+Shift+H</span></div>
+          <button id="topVoiceStudioQuickBtn" type="button" class="outline-action-btn" title="Chọn nhanh Giọng đọc AI Neural Nam / Nữ / Hội thoại">🎙️ Giọng AI</button>
+          <button id="topOpenSidePanelBtn" type="button" class="outline-action-btn" title="Mở Thanh bên cố định Chrome Side Panel (25% cạnh phải)">◫ Side Panel</button>
+          <button id="dashThemeBtn" type="button" class="icon-square-btn" title="Chuyển chế độ Sáng / Tối (Ctrl+E)">☀️</button>
+          <button id="quickAddModalBtn" type="button" class="emerald-action-btn">+ Thêm từ</button>
+        </div>
+      </header>
+
+      <!-- PILLAR SUB-TAB BAR (Contextual tabs inside each of the 5 Pillars) -->
+      <div id="pillarSubtabBar" class="tele-pillar-subbar" role="tablist" aria-label="Phân khu trong trụ cột"></div>
+
+      <!-- INDEPENDENT SCROLLABLE STUDIO CANVAS -->
+      <main id="mainContentScroll" class="content-scroll">
+        <section id="topHeroBentoRow" class="bento-hero-grid">
+          <div id="worldHeroBannerMount" class="world-hero-banner-wrap"></div>
+          <div id="bentoRightStatsMount" class="bento-stats-col"></div>
+        </section>
+
+        <section id="homeQuickFeaturesRow" class="home-pastel-metrics-grid"></section>
+
+        <section id="deskWidgetsStripMount" class="desk-widgets-strip-wrap"></section>
+
+        <!-- PILLAR 1A: TODAY SMART 6-STEP STUDY SESSION -->
+        <section id="smartSessionSection" class="hub-section">
+          <div id="personalRoadmapBannerMount" class="tele-roadmap-onboarding-mount"></div>
+
+          <div class="tele-session-header-bar">
+            <div class="tele-session-banner-left">
+              <h2 id="sessionBannerHeadline">Phiên học Tiếng Anh hôm nay</h2>
+              <p id="sessionBannerSub">Nghe thực tế → Chọn lọc từ kèm ảnh → Đặt câu &amp; Phản xạ chủ động.</p>
+            </div>
+            <div class="tele-session-banner-right" style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button id="toggleTimerRunBtn" type="button" class="emerald-action-btn">Bắt đầu đếm giờ</button>
+              <button id="resetSessionTodayBtn" type="button" class="outline-action-btn">Làm mới</button>
+            </div>
+          </div>
+
+          <!-- SMART POMODORO STUDY & REST TIMER PANEL (WITH 6 MASCOTS + WEB AUDIO CHIMES) -->
+          <div id="smartStudyTimerPanel" class="tele-panel-card smart-timer-studio-card">
+            <div class="smart-timer-left">
+              <div id="timerMascotSlot" class="smart-timer-mascot-box" title="Linh thú tự động đổi biểu cảm theo trạng thái Học / Nghỉ"></div>
+              <div class="smart-timer-readout">
+                <div class="smart-timer-badges-row">
+                  <span id="smartTimerPhaseBadge" class="pill-badge emerald">📚 Phiên học tập trung</span>
+                  <span id="smartTimerCyclesBadge" class="smart-timer-cycle-chip">0 chu kỳ hoàn tất</span>
+                </div>
+                <div id="smartTimerBigDigits" class="smart-timer-big-digits">15:00</div>
+                <p id="smartTimerSubHint" class="smart-timer-sub-hint">Hết giờ học sẽ tự phát chuông êm dịu &amp; chuyển sang đếm ngược giờ nghỉ giải lao.</p>
+              </div>
+            </div>
+
+            <div class="smart-timer-center">
+              <div class="smart-timer-preset-group">
+                <div class="smart-timer-lbl-row">
+                  <label for="smartStudyMinsInput">⏱ Thời gian Học (phút)</label>
+                  <div class="smart-timer-quick-pills" id="smartStudyPresetRow">
+                    <button type="button" class="smart-preset-chip active" data-study-mins="15">15p</button>
+                    <button type="button" class="smart-preset-chip" data-study-mins="25">25p</button>
+                    <button type="button" class="smart-preset-chip" data-study-mins="45">45p</button>
+                    <button type="button" class="smart-preset-chip" data-study-mins="60">60p</button>
+                  </div>
+                </div>
+                <input type="number" id="smartStudyMinsInput" class="form-control smart-mins-input" min="1" max="180" value="15" />
+              </div>
+
+              <div class="smart-timer-preset-group">
+                <div class="smart-timer-lbl-row">
+                  <label for="smartRestMinsInput">☕ Thời gian Nghỉ (phút)</label>
+                  <div class="smart-timer-quick-pills" id="smartRestPresetRow">
+                    <button type="button" class="smart-preset-chip" data-rest-mins="3">3p</button>
+                    <button type="button" class="smart-preset-chip active" data-rest-mins="5">5p</button>
+                    <button type="button" class="smart-preset-chip" data-rest-mins="10">10p</button>
+                    <button type="button" class="smart-preset-chip" data-rest-mins="15">15p</button>
+                  </div>
+                </div>
+                <input type="number" id="smartRestMinsInput" class="form-control smart-mins-input" min="1" max="60" value="5" />
+              </div>
+            </div>
+
+            <div class="smart-timer-actions">
+              <button id="smartTimerPlayPauseBtn" type="button" class="emerald-action-btn">▶ Bắt đầu Học</button>
+              <div class="smart-timer-sub-btns">
+                <button id="smartTimerSwitchPhaseBtn" type="button" class="outline-action-btn" title="Chuyển nhanh giữa Phiên Học và Giờ Nghỉ">⇄ Đổi pha</button>
+                <button id="smartTimerResetBtn" type="button" class="outline-action-btn" title="Đặt lại đồng hồ về đầu hiệp">↺ Đặt lại</button>
+              </div>
+              <div class="smart-timer-sub-btns">
+                <button id="smartTimerMuteBtn" type="button" class="outline-action-btn" title="Bật / Tắt âm thanh chuông báo">🔔 Chuông: Bật</button>
+                <button id="smartTimerTestSoundBtn" type="button" class="outline-action-btn" title="Nghe thử giai điệu chuông báo">🎵 Nghe thử chuông</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="sessionStepperTrack" class="tele-stepper-grid"></div>
+          <div id="sessionActiveCard" class="tele-step-workspace"></div>
+        </section>
+
+        <!-- PILLAR 1B: STREAK CHART & WEAKNESS MISTAKE CLINIC -->
+        <section id="aiTutorSection" class="hub-section hidden">
+          <div id="smartMistakeClinicMount" class="tele-mistake-clinic-v2"></div>
+          <div id="streakChartCardMount" class="tele-panel-card" style="margin-bottom:20px;padding:22px;"></div>
+
+          <div class="tele-tutor-grid-top">
+            <div class="tele-panel-card">
+              <div id="aiTutorProfileKicker" class="tele-card-kicker">HỒ SƠ NĂNG LỰC NGÔN NGỮ</div>
+              <div class="tele-level-big-row">
+                <div>
+                  <h3 id="aiTutorCefrTitle" style="font-size:22px;color:var(--emerald);">Trình độ: A2–B1</h3>
+                  <p id="aiTutorMaskDesc" class="section-sub">Tự động điều chỉnh độ khó dựa trên lịch sử luyện tập của bạn.</p>
+                </div>
+                <div class="tele-score-orb">
+                  <strong id="aiTutorScoreNum">38</strong>
+                  <small>/100</small>
+                </div>
+              </div>
+              <div id="aiSkillBarsMount" class="tele-skill-bars"></div>
+            </div>
+
+            <div class="tele-panel-card highlight-border">
+              <div class="tele-card-kicker">ÔN TẬP LỖI SAI (3 PHÚT)</div>
+              <h3>Khắc phục từ &amp; cấu trúc hay nhầm</h3>
+              <p class="section-sub">Tổng hợp tự động các thẻ bạn bấm Chưa nhớ trong SM-2 và lỗi ngữ pháp khi viết câu.</p>
+              <div style="margin-top:auto;padding-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+                <button id="generateMicroLessonBtn" type="button" class="emerald-action-btn">Tạo bài ôn 3 phút</button>
+                <button id="jumpActiveRecallBtn" type="button" class="outline-action-btn">Mở Active Recall</button>
+              </div>
+              <div id="microLessonMount" class="tele-microlesson-box hidden"></div>
+            </div>
+          </div>
+
+          <div class="tele-tutor-grid-bottom">
+            <div class="tele-panel-card">
+              <h3>Từ Vựng Cần Củng Cố</h3>
+              <p class="section-sub">Lưu lại khi bạn chọn Chưa nhớ / Hơi khó trong SM-2</p>
+              <div id="weakWordsListMount" class="tele-weak-list"></div>
+            </div>
+            <div class="tele-panel-card">
+              <h3>Ngữ Pháp Cần Lưu Ý</h3>
+              <p class="section-sub">Ghi nhận qua các bài thực hành viết câu</p>
+              <div id="grammarWeakListMount" class="tele-weak-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PILLAR 2-DICTATION: INTERACTIVE 2-COLUMN DICTATION & SHADOWING STUDIO -->
+        <section id="dictationStudioSection" class="hub-section hidden">
+          <div id="dictationStudioMount" class="tele-studio-mount"></div>
+        </section>
+
+        <!-- PILLAR 2A: ENGLISH COURSES & ROADMAPS (A1 -> C1) -->
+        <section id="coursesHubSection" class="hub-section hidden">
+          <div class="section-head-row">
+            <div>
+              <h3 id="coursesHubHeading">Khoá Học &amp; Lộ Trình Tiếng Anh (A1 → C1)</h3>
+              <p id="coursesHubSub" class="section-sub">Lộ trình bài bản từ Mất gốc đến Nâng cao, liên kết đồng bộ Ngữ pháp, Sách song ngữ và Luyện viết.</p>
+            </div>
+          </div>
+          <div id="coursesHubMount" class="tele-studio-mount"></div>
+        </section>
+
+        <!-- PILLAR 2B: TIERED ENGLISH GRAMMAR & SENTENCE ANALYZER -->
+        <section id="grammarHubSection" class="hub-section hidden">
+          <div class="section-head-row">
+            <div>
+              <h3 id="grammarHubHeading">Ngữ Pháp Phân Tích Câu &amp; Chuyên Đề A1–C1</h3>
+              <p id="grammarHubSub" class="section-sub">Tách cấu trúc câu trực tiếp, luyện đề thi 45 phút xuất PDF A4 và nắm vững hệ thống ngữ pháp từng bậc.</p>
+            </div>
+          </div>
+          <div id="grammarHubMount" class="tele-studio-mount"></div>
+        </section>
+
+        <!-- PILLAR 2C: WRITING & PARAPHRASE STUDIO (4 IELTS CRITERIA) -->
+        <section id="writingStudioSection" class="hub-section hidden">
+          <div id="writingStudioMount" class="tele-studio-mount"></div>
+        </section>
+
+        <!-- PILLAR 3A: SM-2 VOCABULARY DECK & 3D FLASHCARDS -->
+        <section id="primaryHubSection" class="hub-section hidden">
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <span class="kpi-label">Tổng từ đã học</span>
+              <strong id="kpiTotalWords" class="kpi-value">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Cần ôn hôm nay</span>
+              <strong id="kpiDueToday" class="kpi-value emerald-text">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Tỷ lệ ghi nhớ SM-2</span>
+              <strong id="kpiPhrases" class="kpi-value">100%</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Thời gian học &amp; Thẻ vững</span>
+              <strong id="kpiSavedVideos" class="kpi-value">0p • 0 thẻ</strong>
+            </div>
+          </div>
+
+          <div id="vocabMasteryMount" class="tele-vocab-mastery-mount"></div>
+
+          <div class="toolbar-strip">
+            <div id="categoryFilterBar" class="filter-chips-bar">
+              <button type="button" class="filter-chip active" data-filter="all">Tất cả <span class="chip-cnt" id="cntAll">0</span></button>
+              <button type="button" class="filter-chip" data-filter="due">Cần ôn <span class="chip-cnt" id="cntDue">0</span></button>
+              <button type="button" class="filter-chip" data-filter="phrasal">Phrasal Verbs <span class="chip-cnt" id="cntPhrasal">0</span></button>
+              <button type="button" class="filter-chip" data-filter="idiom">Idioms <span class="chip-cnt" id="cntIdiom">0</span></button>
+              <button type="button" class="filter-chip" data-filter="youtube">Từ Video <span class="chip-cnt" id="cntYoutube">0</span></button>
+              <button type="button" class="filter-chip" data-filter="web">Từ Web &amp; Sách <span class="chip-cnt" id="cntWeb">0</span></button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button id="toggleVocabPhotosBtn" type="button" class="outline-action-btn" title="Bật/tắt ảnh trên thẻ từ">Ảnh thẻ: Bật</button>
+              <button id="openAiTopicBtn" type="button" class="outline-action-btn">AI tạo bộ từ</button>
+              <div class="stage-switcher">
+                <button type="button" id="modeGridBtn" class="stage-mode-btn active">Kho Thẻ</button>
+                <button type="button" id="mode3dReviewBtn" class="stage-mode-btn">Lật thẻ 3D</button>
+                <button type="button" id="modeActiveRecallBtn" class="stage-mode-btn">Active Recall</button>
+                <button type="button" id="modeQuizBtn" class="stage-mode-btn">Trắc nghiệm</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="activeRecallStageWrap" class="tele-recall-stage hidden">
+            <div id="activeRecallMount"></div>
+          </div>
+
+          <div id="flashcard3dStage" class="fc-stage-wrap hidden">
+            <div class="fc-stage-header">
+              <div class="fc-stage-nav-group">
+                <button id="fcBackToWorkbenchBtn" type="button" class="emerald-action-btn" style="height:30px;padding:0 12px;font-size:11.8px;" title="Quay về Bàn làm việc Từ vựng 6 chế độ">← Bàn làm việc Từ vựng</button>
+                <button id="fcPrevCardBtn" type="button" class="outline-action-btn fc-step-nav-btn" title="Quay lại thẻ trước (Phím ← hoặc vuốt sang phải)" aria-label="Thẻ trước">‹ Trước</button>
+                <div class="fc-progress-pill" id="fcProgressLabel">Thẻ 1 / 1</div>
+                <button id="fcNextCardBtn" type="button" class="outline-action-btn fc-step-nav-btn" title="Qua thẻ tiếp theo (Phím → hoặc vuốt sang trái)" aria-label="Thẻ tiếp theo">Sau ›</button>
+                <button id="fcCyclePhotoBtn" type="button" class="outline-action-btn" style="height:30px;padding:0 10px;font-size:11.5px;">Đổi ảnh</button>
+              </div>
+              <div class="fc-stage-hints">
+                <span id="fcSessionStatsBadge" class="pill-badge emerald">Phiên ôn: Sẵn sàng</span>
+                <span>Vuốt / <kbd>←</kbd><kbd>→</kbd> Đổi thẻ</span>
+                <span><kbd>Space</kbd>/<kbd>Enter</kbd> Lật thẻ</span>
+                <span><kbd>1</kbd>–<kbd>4</kbd> Chấm nhớ</span>
+                <span><kbd>R</kbd> Phát âm</span>
+              </div>
+            </div>
+
+            <div id="fc3dCard" class="fc-3d-card">
+              <div id="fcSwipeHintBadge" class="fc-swipe-hint-badge hidden" aria-hidden="true"></div>
+              <div class="fc-3d-inner">
+                <div class="fc-face fc-front fc-visual-layout">
+                  <div id="fcFrontPhotoWrap" class="fc-photo-column">
+                    <img id="fcFrontPhotoImg" alt="" loading="lazy" />
+                  </div>
+                  <div class="fc-content-column">
+                    <div class="fc-face-badges">
+                      <span id="fcFrontGrammar" class="pill-badge emerald">Phrasal Verb</span>
+                      <span id="fcFrontCefr" class="pill-badge">B2</span>
+                    </div>
+                    <div id="fcFrontTerm" class="fc-main-term">figure out</div>
+                    <div id="fcFrontIpa" class="fc-ipa">/ˈfɪɡjər aʊt/</div>
+                    <p id="fcFrontContext" class="fc-context-quote">"We can figure out what works best in the long run."</p>
+                    <div class="fc-card-actions">
+                      <button id="fcSpeakFrontBtn" type="button" class="fc-pill-action">Nghe phát âm</button>
+                      <button id="fcWatchSceneFrontBtn" type="button" class="fc-pill-action emerald hidden">Xem cảnh gốc</button>
+                    </div>
+                    <span class="fc-tap-hint"><span class="tele-desktop-only-inline">Nhấp vào thẻ hoặc nhấn Space để lật xem nghĩa</span><span class="tele-mobile-only-inline">Chạm vào thẻ để lật xem nghĩa</span></span>
+                  </div>
+                </div>
+
+                <div class="fc-face fc-back fc-visual-layout">
+                  <div id="fcBackPhotoWrap" class="fc-photo-column">
+                    <img id="fcBackPhotoImg" alt="" loading="lazy" />
+                  </div>
+                  <div class="fc-content-column">
+                    <div class="fc-face-badges">
+                      <span id="fcBackDeck" class="pill-badge">Bộ từ hôm nay</span>
+                      <span id="fcBackEf" class="pill-badge emerald">EF 2.50</span>
+                    </div>
+                    <div id="fcBackMeaning" class="fc-back-meaning">tìm ra lời giải, hiểu ra</div>
+                    <div id="fcBackAllMeanings" class="fc-back-submeanings"></div>
+                    <div id="fcBackNuance" class="fc-nuance-panel"></div>
+                    <p id="fcBackContext" class="fc-context-quote"></p>
+                    <div class="fc-card-actions">
+                      <button id="fcSpeakBackBtn" type="button" class="fc-pill-action">Nghe lại</button>
+                      <button id="fcWatchSceneBackBtn" type="button" class="fc-pill-action emerald hidden">Xem cảnh gốc</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sm2-rating-bar five-cols">
+              <button type="button" class="sm2-rate-btn again" data-rating="again">
+                <span class="sm2-key">1</span>
+                <div class="sm2-meta"><strong>Chưa nhớ</strong><small id="sm2SubAgain">&lt; 10p</small></div>
+              </button>
+              <button type="button" class="sm2-rate-btn hard" data-rating="hard">
+                <span class="sm2-key">2</span>
+                <div class="sm2-meta"><strong>Hơi khó</strong><small id="sm2SubHard">1 ngày</small></div>
+              </button>
+              <button type="button" class="sm2-rate-btn good" data-rating="good">
+                <span class="sm2-key">3</span>
+                <div class="sm2-meta"><strong>Nhớ tốt</strong><small id="sm2SubGood">3 ngày</small></div>
+              </button>
+              <button type="button" class="sm2-rate-btn easy" data-rating="easy">
+                <span class="sm2-key">4</span>
+                <div class="sm2-meta"><strong>Rất dễ</strong><small id="sm2SubEasy">7 ngày</small></div>
+              </button>
+              <button type="button" class="sm2-rate-btn hide-card" data-rating="hide">
+                <span class="sm2-key">✓</span>
+                <div class="sm2-meta"><strong>Đã thuộc</strong><small>Ẩn thẻ</small></div>
+              </button>
+            </div>
+          </div>
+
+          <div id="quizStageWrap" class="quiz-stage-wrap hidden">
+            <div class="quiz-header-bar">
+              <div class="quiz-tabs">
+                <button type="button" class="q-tab active" data-qmode="mcq">Trắc nghiệm nghĩa</button>
+                <button type="button" class="q-tab" data-qmode="cloze">Điền từ ngữ cảnh</button>
+              </div>
+              <div id="quizScoreBadge" class="fc-progress-pill">Điểm: 0 / 0</div>
+            </div>
+            <div id="quizCardMount" class="quiz-card-mount"></div>
+          </div>
+
+          <div id="gridStageWrap" class="grid-stage-wrap">
+            <div id="vocabPacksMount" class="section-block tele-vocab-packs-section"></div>
+
+            <div id="savedVideosBlock" class="section-block hidden">
+              <div class="section-head-row">
+                <div>
+                  <h3>Video Đã Lưu Từ Ngữ Cảnh</h3>
+                  <p class="section-sub">Mở lại đúng khoảnh khắc câu thoại gốc trên YouTube / Netflix</p>
+                </div>
+                <button id="clearVideoFilterBtn" type="button" class="outline-action-btn hidden">✕ Bỏ lọc Video</button>
+              </div>
+              <div id="savedVideosGrid" class="videos-16x9-grid"></div>
+
+              <div id="curatedYoutubeHubWrap" style="margin-top:22px;">
+                <div class="section-head-row" style="margin-bottom:12px;">
+                  <div>
+                    <h3 id="curatedYoutubeHubTitle">🎬 Kho 216 Video Bài Học Đa Ngôn Ngữ Chọn Lọc</h3>
+                    <p class="section-sub">120 Tiếng Anh (CEFR) • 24 Tiếng Trung (HSK) • 24 Tiếng Hàn (TOPIK) • 24 Tiếng Đức (Goethe) • 24 Tiếng Nhật (JLPT)</p>
+                  </div>
+                </div>
+                <div id="curatedYoutubeFilterBar" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
+                <div id="curatedYoutubeHubGrid" class="videos-16x9-grid"></div>
+              </div>
+            </div>
+
+            <div id="vocabDeckBlock" class="section-block">
+              <div class="section-head-row">
+                <div>
+                  <h3 id="vocabSectionTitle">Danh Sách Thẻ Từ Vựng SM-2</h3>
+                  <p class="section-sub">Tích hợp ảnh thực tế, phát âm bản xứ và lịch ôn ngắt quãng SM-2</p>
+                </div>
+                <div class="export-bar" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <select id="statusFilterSelect" class="quick-world-select" title="Lọc theo Trạng thái SM-2">
+                    <option value="all">Tất cả trạng thái</option>
+                    <option value="due">🔥 Cần ôn hôm nay</option>
+                    <option value="new">🌱 Thẻ mới chưa ôn</option>
+                    <option value="mastered">🏆 Đã ghi nhớ vững</option>
+                  </select>
+                  <select id="cefrDeckQuickSelect" class="quick-world-select" title="Lọc nhanh trình độ CEFR">
+                    <option value="ALL">Mọi cấp CEFR</option>
+                    <option value="A2">CEFR A1–A2</option>
+                    <option value="B1">CEFR B1</option>
+                    <option value="B2">CEFR B2</option>
+                    <option value="C1">CEFR C1–C2</option>
+                  </select>
+                  <select id="deckFilterSelect" class="quick-world-select" title="Lọc theo Chủ đề / Bộ từ"><option value="all">Tất cả bộ từ</option></select>
+                  <button id="clearAllVocabBtn" type="button" class="outline-action-btn danger-clear-vocab-btn" title="Xoá bộ từ đang lọc hoặc làm trống sạch 100% Kho thẻ để học bộ mới">🗑️ Xoá toàn bộ từ vựng</button>
+                  <input type="file" id="dashImportInput" accept=".json,.csv,.tsv,.txt" class="hidden" />
+                </div>
+              </div>
+              <div id="vocabCardsGrid" class="vocab-cards-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PILLAR 3B: BULK SMART IMPORT, SM-2 STORY & TARGET-WORD SPEAKING -->
+        <section id="vocabLoopSection" class="hub-section hidden">
+          <div id="vocabLoopMount" class="tele-studio-mount"></div>
+        </section>
+
+        <!-- PILLAR 3C: 44 IPA PHONETICS STUDIO -->
+        <section id="ipaStudioSection" class="hub-section hidden">
+          <div class="section-head-row">
+            <div>
+              <h3 id="ipaStudioHeading">Bảng Chuẩn Hoá 44 Âm IPA Tương Tác</h3>
+              <p id="ipaStudioSub" class="section-sub">Hướng dẫn khẩu hình tiếng Việt trực quan, giọng đọc Neural Nam / Nữ, cặp âm dễ nhầm và thu âm chấm phát âm.</p>
+            </div>
+          </div>
+          <div id="ipaStudioMount" class="tele-studio-mount"></div>
+        </section>
+
+        <!-- PILLAR 3D: PROGRESSIVE TYPING STUDIO -->
+        <section id="typingStudioSection" class="hub-section hidden">
+          <div class="section-head-row">
+            <div>
+              <h3>Luyện Gõ Mở Rộng Dần (Từ Đơn → Cụm Từ → Cả Câu)</h3>
+              <p class="section-sub">Khắc sâu chính tả, Collocation và nhịp câu hoàn chỉnh qua bàn phím cơ học 120fps.</p>
+            </div>
+          </div>
+          <div id="typingStudioMount" class="tele-studio-mount"></div>
+        </section>
+
+        
+
+        <!-- PILLAR 4B: UNLIMITED MULTILINGUAL NEURAL TTS STUDIO -->
+        <section id="ttsStudioSection" class="hub-section hidden">
+          <div class="section-head-row">
+            <div>
+              <h3>🎧 Phòng Thu Đọc Văn Bản Tự Nhiên Đa Ngôn Ngữ (TTS Studio — Không Giới Hạn Từ)</h3>
+              <p class="section-sub">Giọng Neural Nam / Nữ 15+ ngôn ngữ siêu tự nhiên, tự nhận diện thứ tiếng, đệm trước 0ms, tô sáng từng câu tương tác &amp; xuất trọn bộ file .MP3.</p>
+            </div>
+          </div>
+          <div id="ttsStudioMount" class="tele-studio-mount"></div>
+        </section>
+
+        <!-- PILLAR 4C: BILINGUAL BOOKS -->
+        <section id="bilingualReaderSection" class="hub-section hidden">
+          <div class="section-head-row">
+            <div>
+              <h3 id="bilingualReaderHeading">Đọc Sách Song Ngữ Anh – Việt</h3>
+              <p id="bilingualReaderSub" class="section-sub">Chuyển đổi linh hoạt Song ngữ hoặc Nguyên bản — bấm trực tiếp vào từ bất kỳ để tra nghĩa &amp; lưu thẻ SM-2.</p>
+            </div>
+          </div>
+          <div id="bilingualReaderMount" class="tele-studio-mount"></div>
+        </section>
+
+        <!-- PILLAR 4D: WORLD ATLAS (VIETNAM SOVEREIGNTY) -->
+        <section id="worldAtlasSection" class="hub-section hidden">
+          <div class="section-head-row">
+            <div>
+              <h3>Bản Đồ Khám Phá Thế Giới (Hoàng Sa &amp; Trường Sa · Việt Nam)</h3>
+              <p class="section-sub">Nhấp vào tọa độ bất kỳ để xem ảnh thực tế và học từ vựng địa danh thực tế.</p>
+            </div>
+          </div>
+          <div id="worldAtlasMount" class="tele-studio-mount"></div>
+        </section>
+
+        <section id="structuresViewSection" class="hub-section hidden">
+          <div id="savedStructuresGrid" class="vocab-cards-grid"></div>
+        </section>
+
+        <!-- PILLAR 5A: PERSONALIZATION & SUBTITLE STYLER -->
+        <section id="mySpaceSection" class="hub-section hidden">
+          <div class="section-head-row">
+            <div>
+              <h3>Cá Nhân Hoá Giao Diện Studio v3.6 &amp; Phụ Đề</h3>
+              <p class="section-sub">Tuỳ chỉnh bảng màu Studio Indigo, hình nền không gian học và kiểu hiển thị phụ đề trên YouTube / Netflix.</p>
+            </div>
+          </div>
+          <div id="mySpaceMount" class="tele-studio-mount"></div>
+        </section>
+
+        <!-- PILLAR 5B: SYSTEM SETTINGS, AI & LOCAL/CLOUD PORTABILITY -->
+        <section id="settingsViewSection" class="hub-section hidden">
+          <!-- ITEM 19: DETAILED WEEKLY & CUMULATIVE STUDY TIME ANALYTICS CARD -->
+          <div class="tele-panel-card tele-study-time-studio-card" id="stStudyTimeAnalyticsCard" style="padding:22px;margin-bottom:20px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div>
+                <div class="tele-card-kicker">PHÂN TÍCH THỜI LƯỢNG HỌC TẬP THỰC TẾ (TỰ TẠM DỪNG KHI ẨN TAB / IDLE &gt; 90 GIÂY)</div>
+                <h3 style="font-size:18px;margin-top:2px;">⏱️ Thống kê Thời gian Học tập (Tuần này &amp; Tích lũy)</h3>
+                <p class="section-sub">Đo chính xác từng giây học tập chủ động trên Studio, Video Song Ngữ, Side Panel và đồng bộ hai chiều với tài khoản đám mây.</p>
+              </div>
+              <span id="stStudyDailyAvgBadge" class="pill-badge teal">TB: 0 phút / ngày</span>
+            </div>
+
+            <div class="tele-study-time-kpi-grid">
+              <div class="tele-st-kpi-tile">
+                <span class="tele-st-kpi-lbl">📅 Đã học Tuần này (Th2 – CN)</span>
+                <strong id="stStudyWeekTotalVal" class="tele-st-kpi-num">0 giờ 0 phút</strong>
+                <small id="stStudyTodaySub">Hôm nay: 0 phút</small>
+              </div>
+              <div class="tele-st-kpi-tile">
+                <span class="tele-st-kpi-lbl">🏆 Tổng thời gian học Tích lũy</span>
+                <strong id="stStudyAllTimeVal" class="tele-st-kpi-num">0 giờ 0 phút</strong>
+                <small>Đồng bộ tự động đa thiết bị</small>
+              </div>
+              <div class="tele-st-kpi-tile">
+                <span class="tele-st-kpi-lbl">⚡ Nhịp độ Trung bình Tuần</span>
+                <strong id="stStudyAvgMinsVal" class="tele-st-kpi-num">0 phút / ngày</strong>
+                <small id="stStudyActiveDaysSub">0 / 7 ngày có hoạt động</small>
+              </div>
+            </div>
+
+            <div id="stStudy7DayBarChart" class="tele-st-7day-chart-wrap" aria-label="Biểu đồ thời lượng học 7 ngày Th2 đến CN"></div>
+          </div>
+
+          <!-- MULTI-USER CLOUD ACCOUNT, 3S AUTO-SYNC & OFFLINE .JSON BACKUP CARD -->
+          <div class="tele-panel-card" id="stCloudStudioCard" style="padding:22px;margin-bottom:20px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div>
+                <div class="tele-card-kicker">TÀI KHOẢN ĐA NGƯỜI DÙNG &amp; ĐỒNG BỘ ĐÁM MÂY ĐỘC LẬP TIỆN ÍCH</div>
+                <h3 style="font-size:18px;margin-top:2px;">Đăng Nhập 1 Chạm • Tự Động Lưu Đám Mây &amp; Sao Lưu Ngoại Tuyến (.JSON)</h3>
+                <p class="section-sub">Chỉ cần tạo Tên tài khoản + Mật khẩu: từ vựng, tiến độ SM-2, chuỗi ngày học và chủ đề nền sẽ tự động lưu lên đám mây sau 3 giây và khôi phục trọn vẹn khi cài đặt bản cập nhật mới.</p>
+              </div>
+              <span id="stCloudSyncStatus" class="pill-badge emerald">☁ Đám mây: Đang kiểm tra...</span>
+            </div>
+
+            <div id="stCloudUnconfiguredBanner" class="tele-cloud-unconf-banner hidden">
+              ⚙ <b>Chế độ Cục bộ &amp; Tệp .JSON:</b> Máy chủ đám mây chưa được điền khóa trong <code>core/cloud_config.js</code>. Mọi dữ liệu vẫn lưu tức thì trên trình duyệt và bạn có thể dùng nút <b>Xuất / Nhập .JSON</b> bên phải để sao lưu sang máy khác.
+            </div>
+
+            <div class="tele-cloud-studio-grid">
+              <!-- Cột trái: Đăng ký / Đăng nhập hoặc Hồ sơ Đám mây đang hoạt động -->
+              <div class="tele-cloud-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong style="font-size:14px;">☁ Tài khoản Học tập Đám mây</strong>
+                  <span style="font-size:11.5px;color:var(--muted);">Tự động gộp 2 chiều (Smart Merge)</span>
+                </div>
+
+                <!-- Khối Form khi chưa đăng nhập -->
+                <div id="stCloudAuthFormBox" style="display:flex;flex-direction:column;gap:10px;">
+                  <div class="tele-cloud-inputs-row">
+                    <div>
+                      <label class="form-label" for="stCloudIdInput" style="margin-top:0;">Tên tài khoản hoặc Email</label>
+                      <input type="text" id="stCloudIdInput" class="form-control" autocomplete="username" placeholder="VD: minhanh99 hoặc email@..." />
+                    </div>
+                    <div>
+                      <label class="form-label" for="stCloudPwdInput" style="margin-top:0;">Mật khẩu (tối thiểu 6 ký tự)</label>
+                      <div class="tele-cloud-pwd-wrap">
+                        <input type="password" id="stCloudPwdInput" class="form-control" autocomplete="current-password" placeholder="Nhập mật khẩu..." />
+                        <button id="stCloudTogglePwdBtn" type="button" class="outline-action-btn" style="padding:0 12px;">Hiện</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button id="stCloudLoginBtn" type="button" class="emerald-action-btn">Đăng nhập &amp; Khôi phục dữ liệu</button>
+                    <button id="stCloudSignupBtn" type="button" class="outline-action-btn">✨ Tạo tài khoản mới</button>
+                  </div>
+                </div>
+
+                <!-- Khối Trạng thái khi đã đăng nhập -->
+                <div id="stCloudLoggedBox" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+                  <div class="tele-cloud-user-banner">
+                    <div id="stCloudAvatar" class="tele-cloud-user-avatar">U</div>
+                    <div style="flex:1;min-width:0;">
+                      <div id="stCloudUserTitle" style="font-size:15px;font-weight:800;">@banhoc</div>
+                      <div id="stCloudMetaLine" style="font-size:12.5px;color:var(--muted);margin-top:2px;">Tự động đồng bộ sau mỗi 3 giây khi có thay đổi</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button id="stSyncCloudNowBtn" type="button" class="emerald-action-btn">🔄 Đồng bộ 2 chiều ngay</button>
+                    <button id="stCloudLogoutBtn" type="button" class="outline-action-btn">Đăng xuất</button>
+                  </div>
+                </div>
+
+                <div id="stCloudFeedback" class="feedback-line"></div>
+              </div>
+
+              <!-- Cột phải: Sao lưu & Khôi phục Ngoại tuyến (.JSON / .CSV / Snapshot) -->
+              <div class="tele-cloud-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:14px;">📦 Sao lưu Ngoại tuyến Dự phòng (.JSON / .CSV)</strong>
+                  <span id="stStorageUsageBadge" class="pill-badge">Bộ nhớ: Đang đo...</span>
+                </div>
+                <p class="section-sub" style="margin:0;">Xuất toàn bộ từ vựng, lịch ôn SM-2, chuỗi ngày học và giao diện ra tệp <code>.JSON</code> để lưu trữ riêng trên máy tính bất kỳ lúc nào.</p>
+                <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:auto;">
+                  <button id="stFullExportJsonBtn" type="button" class="emerald-action-btn">⬇ Xuất Toàn Bộ (.JSON)</button>
+                  <button id="stImportDataBtn" type="button" class="outline-action-btn">⬆ Nhập Dữ Liệu (.JSON / .CSV)</button>
+                  <button id="stExportAnkiCsvBtn" type="button" class="outline-action-btn">⬇ Xuất Anki (.CSV)</button>
+                  <button id="stRestoreSnapshotBtn" type="button" class="outline-action-btn" title="Khôi phục từ bản sao lưu tự động gần nhất">↺ Bản sao tự động</button>
+                </div>
+                <div id="stPortabilityFeedback" class="feedback-line"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-two-col tele-ext-desktop-only-row" style="margin-bottom:20px;">
+            <div class="settings-panel-card tele-ext-desktop-only-card">
+              <h3>Quản Lý Bật / Tắt Mô-đun Tính Năng</h3>
+              <p class="section-sub">Tắt bất kỳ mô-đun nào không dùng để giữ trình duyệt siêu nhẹ (Lazy-loading theo nhu cầu).</p>
+              <div class="dash-shortcuts-list" style="margin-top:10px;">
+                <label class="dash-sc-row" style="cursor:pointer;"><span>Nguồn tổng Tele Language</span><input type="checkbox" id="stModMaster" checked /></label>
+                <label class="dash-sc-row" style="cursor:pointer;"><span>Nút dịch nhanh khi bôi đen văn bản</span><input type="checkbox" id="stModSelection" checked /></label>
+                <label class="dash-sc-row" style="cursor:pointer;"><span>Nhấp đúp chuột tra từ &amp; Lemma</span><input type="checkbox" id="stModDblClick" checked /></label>
+                <label class="dash-sc-row" style="cursor:pointer;"><span>Tô sáng từ vựng SM-2 trên trang Web</span><input type="checkbox" id="stModHighlight" checked /></label>
+                <label class="dash-sc-row" style="cursor:pointer;"><span>Tách cụm Phrasal Verbs &amp; Idioms phụ đề</span><input type="checkbox" id="stModChunking" checked /></label>
+                <label class="dash-sc-row" style="cursor:pointer;"><span>Tự tạm dừng Video khi trỏ chuột tra từ</span><input type="checkbox" id="stModHoverPause" /></label>
+                <label class="dash-sc-row" style="cursor:pointer;"><span>Tự dừng cuối câu gợi ý từ/cụm mới vừa sức (i + 1)</span><input type="checkbox" id="stModAutoPauseSuggest" /></label>
+              </div>
+            </div>
+
+            <div class="settings-panel-card tele-ext-desktop-only-card">
+              <h3>Danh Sách Website Cho Phép &amp; Loại Trừ</h3>
+              <p class="section-sub">Các trang ngân hàng, thanh toán và trang hệ thống trình duyệt luôn được tự động bảo vệ.</p>
+              <label class="form-label" for="stSiteAllowlistInput">Website ưu tiên cho phép (Allowlist — mỗi dòng 1 tên miền)</label>
+              <textarea id="stSiteAllowlistInput" class="form-control" rows="2" placeholder="vd: bbc.com&#10;medium.com"></textarea>
+              <label class="form-label" for="stSiteBlocklistInput" style="margin-top:8px;">Website loại trừ hoàn toàn (Blocklist — mỗi dòng 1 tên miền)</label>
+              <textarea id="stSiteBlocklistInput" class="form-control" rows="2" placeholder="vd: internal.company.com"></textarea>
+              <div class="settings-btn-row" style="margin-top:10px;">
+                <button id="stSaveSitePolicyBtn" type="button" class="emerald-action-btn">Lưu danh sách Website</button>
+              </div>
+              <div id="stSitePolicyFeedback" class="feedback-line"></div>
+            </div>
+          </div>
+
+          <div class="settings-two-col">
+            <div class="settings-panel-card">
+              <h3>Trợ Lý AI Chấm Chữa (Tùy chọn: Gemini / OpenAI)</h3>
+              <p class="section-sub">Toàn bộ Khoá học, Giải trắc nghiệm, 44 âm IPA, 90 bài Luyện viết &amp; Paraphrase đều hoạt động 100% không cần API Key. Nhập khóa API nếu muốn AI chấm sâu hơn.</p>
+
+              <label class="form-label" for="stAiProvider">Nhà cung cấp AI</label>
+              <select id="stAiProvider" class="form-control">
+                <option value="gemini">Google Gemini API</option>
+                <option value="openai">OpenAI / Groq / DeepSeek</option>
+              </select>
+
+              <label class="form-label" for="stAiModel">Tên Model</label>
+              <input type="text" id="stAiModel" class="form-control" placeholder="gemini-2.5-flash" />
+
+              <div id="stOpenAiBaseWrap" class="hidden">
+                <label class="form-label" for="stAiBaseUrl">API Base URL</label>
+                <input type="text" id="stAiBaseUrl" class="form-control" placeholder="https://api.openai.com/v1" />
+              </div>
+
+              <label class="form-label" for="stAiKey">API Key (Chỉ lưu cục bộ trên trình duyệt của bạn)</label>
+              <input type="password" id="stAiKey" class="form-control" placeholder="Nhập API Key..." />
+
+              <div class="settings-btn-row">
+                <button id="stSaveAiBtn" type="button" class="emerald-action-btn">Lưu cấu hình</button>
+                <button id="stTestAiBtn" type="button" class="outline-action-btn">Kiểm tra kết nối</button>
+              </div>
+              <div id="stAiFeedback" class="feedback-line"></div>
+            </div>
+
+            <div class="settings-panel-card">
+              <div class="tele-desktop-shortcuts-block">
+              <div class="section-head-row">
+                <h3>Phím Tắt &amp; Bộ Nhớ Đệm</h3>
+                <button id="stResetShortcutsBtn" type="button" class="outline-action-btn">Khôi phục mặc định</button>
+              </div>
+
+              <p class="section-sub" style="margin-bottom:8px;">Bấm vào ô phím tắt rồi nhấn tổ hợp phím mới để tuỳ chỉnh:</p>
+              <div class="dash-shortcuts-list">
+                <div class="dash-sc-group-title">Điều hướng nhanh</div>
+                <div class="dash-sc-row">
+                  <span>Về Hôm nay</span>
+                  <button type="button" class="dash-sc-btn" data-sc-action="wsHome">Ctrl+H</button>
+                </div>
+                <div class="dash-sc-row">
+                  <span>Mở Đọc sách Song ngữ</span>
+                  <button type="button" class="dash-sc-btn" data-sc-action="wsBooks">Ctrl+O</button>
+                </div>
+                <div class="dash-sc-row">
+                  <span>Mở Khoá học &amp; Kỹ năng</span>
+                  <button type="button" class="dash-sc-btn" data-sc-action="wsCourses">Ctrl+L</button>
+                </div>
+                <div class="dash-sc-row">
+                  <span>Mở Từ vựng &amp; IPA</span>
+                  <button type="button" class="dash-sc-btn" data-sc-action="wsFlashcards">Ctrl+I</button>
+                </div>
+                <div class="dash-sc-row">
+                  <span>Mở Ngữ pháp</span>
+                  <button type="button" class="dash-sc-btn" data-sc-action="wsGrammar">Ctrl+G</button>
+                </div>
+                <div class="dash-sc-row">
+                  <span>Mở Luyện viết &amp; Paraphrase</span>
+                  <button type="button" class="dash-sc-btn" data-sc-action="wsWriting">Ctrl+J</button>
+                </div>
+                <div class="dash-sc-row">
+                  <span>Mở Hộp Tra Từ Đa Ngôn Ngữ</span>
+                  <button type="button" class="dash-sc-btn" data-sc-action="wsLookup">Ctrl+K</button>
+                </div>
+                <div class="dash-sc-row">
+                  <span>Đổi giao diện Sáng / Tối</span>
+                  <button type="button" class="dash-sc-btn" data-sc-action="wsToggleTheme">Ctrl+E</button>
+                </div>
+                <div class="dash-sc-row">
+                  <span>Phím tắt Phòng Nghe chép &amp; Shadowing</span>
+                  <button type="button" id="stOpenDictShortcutsBtn" class="outline-action-btn" style="height:28px;padding:0 10px;font-size:11.8px;">⌨️ Tùy chỉnh F1–F4</button>
+                </div>
+
+                <div class="dash-sc-group-title" style="margin-top:8px;">Trên Trang Web &amp; YouTube</div>
+                <div class="dash-sc-row">
+                  <span>Bật / tắt Tele Language</span>
+                  <button type="button" class="dash-sc-btn" data-sc-action="toggleMasterPower">Alt+Shift+H</button>
+                </div>
+                <div class="dash-sc-row">
+                  <span>Tách cụm từ phụ đề</span>
+                  <button type="button" class="dash-sc-btn" data-sc-action="togglePhraseChunking">Alt+Shift+S</button>
+                </div>
+                <div class="dash-sc-row">
+                  <span>Dịch nhanh Web / Phụ đề</span>
+                  <button type="button" class="dash-sc-btn" data-sc-action="toggleQuickTranslate">Alt+Shift+T</button>
+                </div>
+                <div class="dash-sc-row">
+                  <span>Lưu nhanh từ đang trỏ chuột</span>
+                  <button type="button" class="dash-sc-btn" data-sc-action="saveHoveredVocab">Alt+Shift+D</button>
+                </div>
+              </div>
+              </div>
+
+              <h3 class="tele-mobile-cache-heading">Bộ Nhớ Đệm &amp; Bản Quyền</h3>
+              <div class="lru-box">
+                <div>
+                  <strong>Bộ nhớ đệm tra cứu &amp; hình ảnh</strong>
+                  <p id="stCacheStats" class="section-sub">Đang tính dung lượng...</p>
+                </div>
+                <button id="stClearCacheBtn" type="button" class="outline-action-btn">Làm sạch Cache</button>
+              </div>
+
+              <div class="author-showcase" style="flex-direction:column;align-items:stretch;gap:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <div>
+                    <div class="author-badge">🛡 BẢN QUYỀN NIÊM PHONG CHỮ KÝ SỐ RSA-2048</div>
+                    <h4>Lee Quang Thang</h4>
+                    <p class="section-sub">Tele Language v1.2 (Build 5.7.5) • Stability &amp; Release Edition • <strong>thang13108@gmail.com</strong></p>
+                  </div>
+                  <div class="settings-btn-row" style="margin:0;">
+                    <button id="stCopyEmailBtn" type="button" class="outline-action-btn">Sao chép Email</button>
+                    <button id="stSendFeedbackBtn" type="button" class="emerald-action-btn link-btn-clean">Gửi góp ý</button>
+                  </div>
+                </div>
+                <div style="padding-top:10px;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:8px;">
+                  <span style="font-size:12px;font-weight:700;color:var(--emerald);">🔐 Xác Thực Mật Khẩu Chủ Sở Hữu &amp; Quyền Sửa Tệp (PBKDF2-SHA256)</span>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <input type="password" id="stOwnerPwdInput" class="form-control" style="flex:1;min-width:180px;" placeholder="Nhập mật khẩu chủ sở hữu để kiểm chứng khóa bản quyền..." />
+                    <button id="stVerifyOwnerBtn" type="button" class="outline-action-btn">Kiểm chứng Bản quyền</button>
+                  </div>
+                  <div id="stOwnerVerifyFeedback" class="feedback-line"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- 24/7 LIVING COMPANION SANCTUARY STAGE -->
+    <aside id="teleCompanionStage" class="tele-companion-stage" aria-label="Linh thú đồng hành sống 24/24"></aside>
+
+    <!-- COMPACT CORNER MULTI-LANGUAGE LOOKUP WIDGET -->
+    <aside id="cornerLookupWidget" class="tele-corner-lookup-root" aria-label="Tra từ & dịch đa ngôn ngữ">
+      <div id="cornerLookupDrawer" class="tele-corner-lookup-drawer hidden">
+        <div class="tele-cl-head">
+          <div class="tele-cl-title">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6"/><line x1="13.5" y1="13.5" x2="17.5" y2="17.5"/></svg>
+            <span>Dịch &amp; Tra Từ Đa Ngôn Ngữ</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <select id="cornerTargetLangSelect" class="quick-world-select" style="height:28px;font-size:11.5px;padding:0 24px 0 8px;" title="Ngôn ngữ đích">
+              <option value="vi">[VI] Tiếng Việt</option>
+              <option value="en">[EN] English</option>
+              <option value="zh-CN">[ZH] 中文</option>
+              <option value="ja">[JA] 日本語</option>
+              <option value="ko">[KO] 한국어</option>
+              <option value="fr">[FR] Français</option>
+              <option value="de">[DE] Deutsch</option>
+              <option value="es">[ES] Español</option>
+              <option value="ru">[RU] Русский</option>
+              <option value="th">[TH] ไทย</option>
+            </select>
+            <button id="cornerLookupCloseBtn" type="button" class="tele-cl-close" title="Đóng (Esc)">✕</button>
+          </div>
+        </div>
+        <div class="tele-cl-search-row">
+          <input type="text" id="cornerLookupInput" class="tele-cl-input" placeholder="Nhập từ hoặc câu bất kỳ để dịch đa ngôn ngữ..." />
+          <button id="cornerLookupBtn" type="button" class="emerald-action-btn tele-cl-go-btn">Tra ngay</button>
+        </div>
+        <div id="cornerLookupHistory" class="tele-cl-history"></div>
+        <div id="cornerLookupResultMount" class="tele-cl-result-mount"></div>
+      </div>
+
+      <button id="cornerLookupFab" type="button" class="tele-corner-lookup-fab" title="Tra từ &amp; dịch đa ngôn ngữ cùng Linh thú 3D (Ctrl+K)">
+        <span id="cornerLookupMascotMount" class="tele-cl-mascot-slot" aria-hidden="true"></span>
+        <span>Tra từ</span>
+        <kbd class="tele-cl-kbd">Ctrl+K</kbd>
+      </button>
+    </aside>
+  </div>
+
+  <!-- FLOATING PHASE TRANSITION NOTIFICATION BANNER -->
+  <div id="smartTimerTransitionToast" class="smart-timer-toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <!-- MODAL -->
+  <div id="actionModal" class="modal-backdrop hidden">
+    <div id="modalCardBox" class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Thêm thẻ từ vựng mới</h3>
+        <button id="closeModalBtn" type="button" class="icon-square-btn">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="pwa/chrome_pwa_bridge.js"></script>
+  <script src="core/copyright_guard.js"></script>
+  <script src="core/error_handler.js"></script>
+  <script src="core/storage_schema.js"></script>
+  <script src="core/cloud_config.js"></script>
+  <script src="core/account_sync.js"></script>
+  <script src="core/deep_dictionary.js"></script>
+  <script src="core/lemma_quiz_solver.js"></script>
+  <script src="core/learning_tracks.js"></script>
+  <script src="core/vocab_visuals.js"></script>
+  <script src="core/vocab_packs.js"></script>
+  <script src="core/mascot_engine.js"></script>
+  <script src="core/subtitle_styler.js"></script>
+  <script src="core/scenic_engine.js"></script>
+  <script src="core/theme_worlds.js"></script>
+  <script src="core/video_recommender.js"></script>
+  <script src="core/active_recall.js"></script>
+  <script src="core/typing_game.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="core/world_atlas.js"></script>
+  <script src="core/desk_customizer.js"></script>
+  <script src="core/voice_studio.js"></script>
+  <script src="core/tts_multilang_studio.js"></script>
+  <script src="core/bilingual_reader.js"></script>
+  <script src="core/grammar_exam_bank.js"></script>
+  <script src="core/grammar_exam_runner.js"></script>
+  <script src="core/grammar_hub.js"></script>
+  <script src="core/dictation_studio.js"></script>
+  <script src="core/vocab_mastery_studio.js"></script>
+  <script src="core/courses_hub.js"></script>
+  <script src="core/writing_translator.js"></script>
+  <script src="core/ipa_chart_studio.js"></script>
+  <script src="core/vocab_loop_studio.js"></script>
+  <script src="core/daily_quotes.js"></script>
+  <script src="core/studio_motion.js"></script>
+  <script src="flashcards.js"></script>
+</body>
+</html>

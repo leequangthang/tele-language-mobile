@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="icons/icon48.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tele Language v1.2 — Stability &amp; Release Edition</title>
+  <link rel="stylesheet" href="fonts/studio-fonts.css" />
+  <link rel="stylesheet" href="popup.css" />
+  <link rel="stylesheet" href="studio_motion.css" />
+</head>
+<body>
+  <div id="outerAmbientBackdrop" class="outer-ambient-backdrop" aria-hidden="true">
+    <div class="outer-ambient-dim"></div>
+  </div>
+
+  <div class="popup-shell">
+    <header class="top-header">
+      <div class="brand-group" id="popupBrandHomeBtn" role="button" tabindex="0" title="Mở Trang chủ Tele Language" style="cursor:pointer;">
+        <div class="logo-halo" id="popupMascotHalo" title="6 Linh thú đồng hành Tele Language">
+          <div id="popupMascotMount" class="popup-mascot-mount"></div>
+          <img src="icons/icon48.png" alt="Tele Language" class="logo-img hidden" />
+        </div>
+        <div class="brand-meta">
+          <div class="brand-title-row">
+            <h1>Tele Language</h1>
+            <span class="ver-badge" title="Tele Language v1.2 — Stability &amp; Release Edition (Build 5.7.5)">v1.2</span>
+          </div>
+          <div class="status-pills-row">
+            <span id="pageModePill" class="status-pill web">Sẵn sàng</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button id="popupOpenSidePanelBtn" class="icon-circle-btn" type="button" title="Mở Thanh bên cố định Side Panel" aria-label="Mở Side Panel">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        </button>
+        <button id="themeToggleBtn" class="icon-circle-btn" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+          <svg class="icon-sun-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+        <label class="power-switch" id="masterSwitchLabel" title="Bật / Tắt tiện ích (Alt+Shift+H)">
+          <input type="checkbox" id="extensionEnabledToggle" checked />
+          <span class="power-track"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- 5-LANGUAGE INLINE SVG FLAG SWITCHER -->
+    <div id="popupLanguageFlagMount" class="popup-lang-flag-strip"></div>
+
+    <main id="mainBodyWrap" class="popup-viewport">
+      <!-- TAB 1: SESSION, YOUTUBE VIDEO STUDIO & MULTI-LANGUAGE CLICK TRANSLATE -->
+      <section id="tab-control" class="tab-view active">
+        <div id="popupSiteAccessCard" class="site-access-banner">
+          <div class="site-access-meta">
+            <span id="popupSiteDot" class="site-dot ok"></span>
+            <span id="popupSiteStatusText">Đang kiểm tra trạng thái trang...</span>
+          </div>
+          <button type="button" id="popupGrantSiteBtn" class="site-grant-btn hidden">⚡ Cấp quyền 1 chạm</button>
+        </div>
+
+        <div id="popupHealthStrip" class="api-health-strip">
+          <span id="healthNetPill" class="health-chip ok">🌐 Online</span>
+          <button type="button" id="healthCloudPill" class="health-chip subtle" title="Bấm để đăng nhập / đồng bộ tài khoản đám mây">☁ Tài khoản</button>
+          <button type="button" id="healthAiPill" class="health-chip subtle" title="Bấm để cấu hình AI Key">🧠 AI: Tự chọn</button>
+        </div>
+
+        <div class="xp-strip-card">
+          <div class="xp-stat">
+            <span class="xp-lbl">LEVEL</span>
+            <strong id="popupLevelVal" class="xp-num">1</strong>
+          </div>
+          <div class="xp-divider"></div>
+          <div class="xp-stat">
+            <span class="xp-lbl">XP</span>
+            <strong id="popupXpVal" class="xp-num tele-green-txt">0</strong>
+          </div>
+          <div class="xp-divider"></div>
+          <div class="xp-stat">
+            <span class="xp-lbl">STREAK</span>
+            <strong id="miniStreakPill" class="xp-num">0 ngày</strong>
+          </div>
+          <div class="xp-divider"></div>
+          <div id="dueTodayCard" class="xp-stat clickable" title="Ôn thẻ đến hạn">
+            <span class="xp-lbl">CẦN ÔN</span>
+            <strong id="dueTodayCount" class="xp-num amber-txt">0</strong>
+          </div>
+        </div>
+
+        <div class="session-hero-card">
+          <div class="session-head-row">
+            <span id="popupSessionKicker" class="session-kicker">LỘ TRÌNH HỌC HÀNG NGÀY</span>
+            <span id="sessionStepCounter" class="session-step-tag">Bước 1 / 6</span>
+          </div>
+
+          <button id="startDailySessionBtn" class="hero-launch-btn" type="button">
+            <span id="primaryCtaLabel">▶ Bắt đầu phiên học hôm nay</span>
+            <span class="launch-arrow">↗</span>
+          </button>
+
+          <div id="popupStepBar" class="step-progress-bar">
+            <div class="step-dot active" data-step="1"><span>1</span><small>Khám phá</small></div>
+            <div class="step-dot" data-step="2"><span>2</span><small>Hiểu</small></div>
+            <div class="step-dot" data-step="3"><span>3</span><small>Nghe</small></div>
+            <div class="step-dot" data-step="4"><span>4</span><small>Lọc từ</small></div>
+            <div class="step-dot" data-step="5"><span>5</span><small>Vận dụng</small></div>
+            <div class="step-dot" data-step="6"><span>6</span><small>Quiz</small></div>
+          </div>
+
+          <div class="sanctuary-jump-strip four-cols">
+            <button type="button" class="sanc-jump-pill" data-jump="books">📖 Sách Song ngữ</button>
+            <button type="button" class="sanc-jump-pill" data-jump="atlas">🌍 Bản đồ Thế giới</button>
+            <button type="button" class="sanc-jump-pill" data-jump="courses">🎓 Khóa học CEFR</button>
+            <button type="button" class="sanc-jump-pill" data-jump="writing">✍️ Luyện viết &amp; Dịch</button>
+          </div>
+        </div>
+
+        <!-- Smart Study & Rest Timer 2-Tier Balanced Card -->
+        <div class="card smart-timer-mini-card" id="popupSmartTimerCard">
+          <div class="popup-timer-tier-top">
+            <div class="popup-timer-title-group">
+              <span class="mini-section-title">⏱ Đồng hồ Học &amp; Nghỉ</span>
+              <span id="popupTimerPhasePill" class="sub-meta-chip">📚 Phiên học</span>
+            </div>
+            <strong id="popupTimerClockVal" class="popup-timer-digits">15:00</strong>
+          </div>
+          <div class="popup-timer-tier-bottom">
+            <div class="popup-timer-inputs-pair">
+              <label class="popup-timer-field">
+                <span>Học (p)</span>
+                <input type="number" id="popupStudyMinsInput" class="input slim-num-input" min="1" max="180" value="15" />
+              </label>
+              <label class="popup-timer-field">
+                <span>Nghỉ (p)</span>
+                <input type="number" id="popupRestMinsInput" class="input slim-num-input" min="1" max="60" value="5" />
+              </label>
+            </div>
+            <div class="popup-timer-btns-group">
+              <button type="button" id="popupTimerToggleBtn" class="emerald-btn popup-timer-main-btn">▶ Bắt đầu</button>
+              <button type="button" id="popupTimerResetBtn" class="ghost-btn popup-timer-icon-btn" title="Đặt lại đồng hồ">↺</button>
+              <button type="button" id="popupTimerMuteBtn" class="ghost-btn popup-timer-icon-btn" title="Bật / Tắt âm thanh chuông báo">🔔</button>
+              <button type="button" id="popupTimerTestChimeBtn" class="ghost-btn popup-timer-icon-btn" title="Nghe thử chuông báo">🎵</button>
+            </div>
+          </div>
+          <div id="popupTimerNoticeText" class="tiny-feedback"></div>
+        </div>
+
+        <!-- Direct On-Page & YouTube 1-Click Tools -->
+        <div class="card sub-dl-card">
+          <div class="card-row-between">
+            <span class="mini-section-title">🎧 Công cụ Nhanh trên Video &amp; Web</span>
+            <span id="subStatusChip" class="sub-meta-chip">Sẵn sàng</span>
+          </div>
+          <div class="dl-btn-row two-cols">
+            <button type="button" id="popupAiDigestBtn" class="dl-btn teal-outline">✨ Lọc 5–7 từ</button>
+            <button type="button" id="popupBilingualWebBtn" class="dl-btn">📖 Dịch Web</button>
+            <button type="button" id="popupUnivVideoSubBtn" class="dl-btn" title="Bật Phụ đề AI Song Ngữ cho mọi Video không có phụ đề (Google Drive, web phim, video tải sẵn)">🎬 Phụ đề AI</button>
+          </div>
+          <div id="subDlStatusMsg" class="tiny-feedback"></div>
+        </div>
+
+        <!-- Multi-Language Click-Translate Target Selector -->
+        <div class="card sub-dl-card">
+          <div class="card-row-between">
+            <span class="mini-section-title">🌐 Dịch Click &amp; Bôi đen Đa Ngôn Ngữ</span>
+            <select id="popupTargetLangSelect" class="input slim-select" style="width:138px;">
+              <option value="vi">[VI] Tiếng Việt</option>
+              <option value="en">[EN] English</option>
+              <option value="zh-CN">[ZH] Tiếng Trung</option>
+              <option value="ja">[JA] Tiếng Nhật</option>
+              <option value="ko">[KO] Tiếng Hàn</option>
+              <option value="fr">[FR] Tiếng Pháp</option>
+              <option value="de">[DE] Tiếng Đức</option>
+              <option value="es">[ES] Tây Ban Nha</option>
+              <option value="ru">[RU] Tiếng Nga</option>
+              <option value="th">[TH] Tiếng Thái</option>
+            </select>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">
+            Tự nhận diện ngôn ngữ gốc • Kéo thả bảng tra từ tự do, ghim vị trí &amp; giải đề nhiều câu.
+          </div>
+        </div>
+
+        <div class="toggle-list">
+          <div class="toggle-card">
+            <div class="toggle-info">
+              <div class="toggle-title-line">
+                <span>🖱 Click đúp / Alt+Click dịch ngay</span>
+              </div>
+              <p class="toggle-desc">Mở thẳng thẻ tra từ thông dụng khi nhấp đúp từ bất kỳ</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-feature="doubleClickTranslate" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-card">
+            <div class="toggle-info">
+              <div class="toggle-title-line">
+                <span>🙈 Ẩn Sub luyện nghe (Blind Sub)</span>
+                <kbd class="kbd-tag">Phím B</kbd>
+              </div>
+              <p class="toggle-desc">Làm mờ câu hiện tại để rèn tai nghe trước</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-feature="blindListeningMode" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-card">
+            <div class="toggle-info">
+              <div class="toggle-title-line">
+                <span>🧩 Tách cụm từ &amp; Dịch phụ đề tức thì</span>
+                <kbd id="kbdChunking" class="kbd-tag">Alt+Shift+S</kbd>
+              </div>
+              <p class="toggle-desc">Đồng bộ mili-giây &amp; dịch trước 22 câu phụ đề song ngữ</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-feature="phraseChunkingEnabled" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-card">
+            <div class="toggle-info">
+              <div class="toggle-title-line">
+                <span>⏸ Tạm dừng Video khi tra từ</span>
+              </div>
+              <p class="toggle-desc">Tự dừng video khi bấm tra nghĩa trên phụ đề</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" data-feature="pauseOnSubLookup" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-card">
+            <div class="toggle-info">
+              <div class="toggle-title-line">
+                <span>💡 Tự dừng gợi ý từ/cụm mới (i + 1)</span>
+              </div>
+              <p class="toggle-desc">Tự dừng cuối câu thoại khi gặp từ vừa sức chưa lưu</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="popupAutoPauseSuggestToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SUBTITLE STYLER & 1-CLICK FULL SUBTITLE EXPORT -->
+      <section id="tab-styler" class="tab-view">
+        <div id="popupPreviewStage" class="styler-preview-stage scene-dark">
+          <div class="card-row-between" style="margin-bottom:6px;">
+            <div class="preview-tag" style="margin-bottom:0;">XEM TRƯỚC PHỤ ĐỀ</div>
+            <button id="togglePreviewSceneBtn" type="button" class="scene-toggle-chip">🌙 Cảnh Tối</button>
+          </div>
+          <div id="liveSubPreviewBox" class="preview-sub-box">
+            <div class="preview-en" id="previewEnLine">
+              We can <span id="previewChunk1" class="preview-pill">figure out <small>PV</small></span> what works <span id="previewChunk2" class="preview-dict-slot">b__t</span>.
+            </div>
+            <div class="preview-vi" id="previewViLine">Chúng ta có thể tìm ra điều gì hiệu quả nhất.</div>
+          </div>
+        </div>
+
+        <div class="card styler-controls">
+          <div class="slider-group">
+            <span class="field-label">5 Kiểu Phụ Đề Nhanh</span>
+            <div id="cinemaPresetStrip" class="cinema-presets-grid">
+              <button type="button" class="cinema-preset-btn" data-cpreset="retro-cinema">🎬 Vàng</button>
+              <button type="button" class="cinema-preset-btn" data-cpreset="netflix-crisp">📺 Netflix</button>
+              <button type="button" class="cinema-preset-btn active" data-cpreset="late-night-mint">🌿 Mint</button>
+              <button type="button" class="cinema-preset-btn" data-cpreset="warm-paper">📖 Giấy Ấm</button>
+              <button type="button" class="cinema-preset-btn" data-cpreset="match-theme">✨ Studio</button>
+            </div>
+          </div>
+
+          <div class="color-quad-grid">
+            <label class="color-mini-cell">
+              <span id="popSubOrigLabel">🎬 Sub Gốc</span>
+              <input type="color" id="popEnColorPicker" value="#FFFFFF" />
+            </label>
+            <label class="color-mini-cell">
+              <span>[VI] Dịch Việt</span>
+              <input type="color" id="popViColorPicker" value="#99F6E4" />
+            </label>
+            <label class="color-mini-cell">
+              <span>🧩 Cụm Từ</span>
+              <input type="color" id="popHlColorPicker" value="#6EE7B7" />
+            </label>
+            <label class="color-mini-cell">
+              <span>✍ Ô Trống</span>
+              <input type="color" id="popDictColorPicker" value="#FBBF24" />
+            </label>
+          </div>
+
+          <div class="card-row-between">
+            <span id="popupCefrFieldLabel" class="field-label">Bộ lọc Cấp độ</span>
+            <div id="popupCefrGroup" class="cefr-pills">
+              <button type="button" class="cefr-pill active" data-cefr="A2">A2</button>
+              <button type="button" class="cefr-pill" data-cefr="B1">B1</button>
+              <button type="button" class="cefr-pill" data-cefr="B2">B2</button>
+              <button type="button" class="cefr-pill" data-cefr="C1">C1</button>
+              <button type="button" class="cefr-pill" data-cefr="ALL">All</button>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="card-row-between">
+              <label for="subFontSizeRange" class="field-label">Cỡ chữ phụ đề</label>
+              <strong id="subFontSizeVal" class="val-pill">22px</strong>
+            </div>
+            <input type="range" id="subFontSizeRange" min="14" max="38" step="1" value="22" class="emerald-range" />
+          </div>
+
+          <div class="slider-group">
+            <div class="card-row-between">
+              <label for="subBgOpacityRange" class="field-label">Màu &amp; độ đậm nền hộp</label>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <input type="color" id="popBoxBgPicker" value="#0B1310" class="tiny-color-dot" />
+                <strong id="subBgOpacityVal" class="val-pill">82%</strong>
+              </div>
+            </div>
+            <input type="range" id="subBgOpacityRange" min="0" max="95" step="1" value="82" class="emerald-range" />
+          </div>
+
+          <div class="two-col-inputs">
+            <div>
+              <label class="tiny-label" for="popEdgeModeSelect">Viền chữ</label>
+              <select id="popEdgeModeSelect" class="input slim-select">
+                <option value="shadow">Drop Shadow</option>
+                <option value="stroke">2px Stroke</option>
+                <option value="glow">Soft Glow</option>
+                <option value="flat">Flat</option>
+              </select>
+            </div>
+            <div>
+              <label class="tiny-label" for="popFontFamilySelect">Phông chữ</label>
+              <select id="popFontFamilySelect" class="input slim-select">
+                <option value="humanist">Public Sans</option>
+                <option value="serif">Plus Jakarta Sans</option>
+                <option value="rounded">Rounded</option>
+                <option value="mono">Studio Mono</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="card-row-between">
+              <label for="popOffsetRange" class="field-label">Vị trí từ đáy</label>
+              <strong id="popOffsetVal" class="val-pill">66px</strong>
+            </div>
+            <input type="range" id="popOffsetRange" min="24" max="160" step="2" value="66" class="emerald-range" />
+          </div>
+
+          <div id="highlightPresetRow" class="preset-swatches">
+            <button type="button" class="swatch-btn emerald active" data-color="emerald">Mint</button>
+            <button type="button" class="swatch-btn teal" data-color="teal">Seafoam</button>
+            <button type="button" class="swatch-btn amber" data-color="amber">Gold</button>
+            <button type="button" class="swatch-btn purple" data-color="purple">Coral</button>
+            <button type="button" class="swatch-btn sky" data-color="sky">Sky</button>
+          </div>
+
+          <div class="card-row-between">
+            <label for="videoSpeedSelect" class="field-label">Tốc độ Video</label>
+            <select id="videoSpeedSelect" class="input slim-select" style="width:96px;">
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1.00x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.50x</option>
+            </select>
+          </div>
+
+
+
+          <button id="resetStylerBtn" type="button" class="ghost-btn full-w">↺ Khôi phục mặc định</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: MULTI-USER CLOUD ACCOUNT, SETTINGS & UNIFIED BACKGROUND THEME -->
+      <section id="tab-settings" class="tab-view">
+        <!-- Item 8: Multi-User Cloud Account & 3s Auto-Sync (Independent of Extension ID) -->
+        <div class="card settings-block cloud-account-card" id="popupCloudAccountCard">
+          <div class="card-row-between">
+            <span class="mini-section-title">☁ Tài khoản &amp; Đồng bộ Đám mây</span>
+            <span id="popupCloudStateBadge" class="cloud-state-pill">Chưa đăng nhập</span>
+          </div>
+
+          <div id="popupCloudUnconfiguredNote" class="cloud-hint-banner hidden">
+            Chưa điền khóa máy chủ trong <code>core/cloud_config.js</code> — bạn có thể xuất / nhập tệp <code>.JSON</code> bên dưới để sao lưu.
+          </div>
+
+          <!-- Logged-out Register / Login View -->
+          <div id="popupCloudAuthFormWrap" class="cloud-form-stack">
+            <div>
+              <label class="tiny-label" for="popupCloudIdInput">Tên tài khoản hoặc Email</label>
+              <input type="text" id="popupCloudIdInput" class="input" autocomplete="username" placeholder="VD: minhanh99 hoặc email@..." />
+            </div>
+            <div>
+              <label class="tiny-label" for="popupCloudPwdInput">Mật khẩu (tối thiểu 6 ký tự)</label>
+              <div class="key-input-row">
+                <input type="password" id="popupCloudPwdInput" class="input" autocomplete="current-password" placeholder="Nhập mật khẩu bảo mật..." />
+                <button id="popupCloudTogglePwdBtn" type="button" class="ghost-btn">Hiện</button>
+              </div>
+            </div>
+            <div class="btn-pair">
+              <button id="popupCloudLoginBtn" type="button" class="emerald-btn">Đăng nhập &amp; Khôi phục</button>
+              <button id="popupCloudSignupBtn" type="button" class="ghost-btn">Tạo tài khoản</button>
+            </div>
+            <div class="cloud-sub-note">
+              Chỉ cần đặt <b>Tên tài khoản + Mật khẩu</b> — tự động lưu &amp; khôi phục từ vựng, tiến độ SM-2, chuỗi ngày học khi cài bản <code>.zip</code> mới.
+            </div>
+          </div>
+
+          <!-- Logged-in Active Sync View -->
+          <div id="popupCloudLoggedWrap" class="cloud-logged-box hidden">
+            <div class="cloud-user-row">
+              <div class="cloud-user-avatar" id="popupCloudAvatar">U</div>
+              <div class="cloud-user-info">
+                <div class="cloud-user-name" id="popupCloudUserName">@banhoc</div>
+                <div class="cloud-user-meta" id="popupCloudSyncMeta">Tự động lưu đám mây sau 3 giây</div>
+              </div>
+            </div>
+            <div class="btn-pair">
+              <button id="popupCloudSyncNowBtn" type="button" class="emerald-btn">🔄 Đồng bộ 2 chiều ngay</button>
+              <button id="popupCloudLogoutBtn" type="button" class="ghost-btn">Đăng xuất</button>
+            </div>
+          </div>
+
+          <div id="popupCloudFeedback" class="tiny-feedback"></div>
+        </div>
+
+        <!-- Item 19: Weekly & Cumulative Active Study Time Analytics -->
+        <div class="card settings-block" id="popupStudyTimeStatsCard">
+          <div class="card-row-between">
+            <span class="mini-section-title">⏱️ Thống kê Thời gian Học tập</span>
+            <span id="popupStudyAvgBadge" class="sub-meta-chip">TB: 0 phút/ngày</span>
+          </div>
+          <div class="popup-study-time-kpis">
+            <div class="popup-st-kpi-box">
+              <small>Tuần này (Th2–CN)</small>
+              <strong id="popupStudyWeekVal">0 giờ 0 phút</strong>
+            </div>
+            <div class="popup-st-kpi-box">
+              <small>Tổng tích lũy</small>
+              <strong id="popupStudyTotalVal">0 giờ 0 phút</strong>
+            </div>
+          </div>
+          <div id="popupStudy7DayChart" class="popup-study-7day-chart" aria-label="Biểu đồ 7 ngày học trong tuần"></div>
+        </div>
+
+        <!-- Item 1: Synchronized Background Theme, Mascot Auto-Palette, Mesh Gradient, Blur & Overlay Opacity -->
+        <div class="card settings-block">
+          <div class="card-row-between">
+            <span class="mini-section-title">🖼 Linh thú &amp; Chủ đề Nền (Đồng bộ)</span>
+            <button id="popupOpenDeskStudioBtn" type="button" class="text-link-btn" title="Mở bộ chọn Linh thú &amp; Hình nền đầy đủ trong Dashboard">Kho nền ↗</button>
+          </div>
+          <div class="popup-mascot-sync-row">
+            <button id="popupThemeFollowsMascotBtn" type="button" class="popup-mascot-follow-btn is-active" title="Bật/tắt tự động đổi màu giao diện theo Linh thú đang đồng hành">🎨 Tự đổi màu theo Linh thú: BẬT</button>
+          </div>
+          <div id="popupMascotQuickStrip" class="popup-mascot-quick-strip" aria-label="Chọn nhanh 6 Linh thú Tele Language"></div>
+          <div class="two-col-inputs">
+            <div>
+              <label class="tiny-label" for="popupWorldThemeSelect">Chủ đề giao diện</label>
+              <select id="popupWorldThemeSelect" class="input slim-select"></select>
+            </div>
+            <div>
+              <label class="tiny-label" for="popupBgPresetSelect">Màu thuần / Mesh nhẹ GPU</label>
+              <select id="popupBgPresetSelect" class="input slim-select"></select>
+            </div>
+          </div>
+          <div class="slider-group" style="margin-top:4px;">
+            <div class="card-row-between">
+              <label for="popupBackdropBlurRange" class="tiny-label">Độ mờ nền (Blur)</label>
+              <strong id="popupBackdropBlurVal" class="val-pill">0px</strong>
+            </div>
+            <input type="range" id="popupBackdropBlurRange" min="0" max="28" step="1" value="0" class="emerald-range" />
+          </div>
+          <div class="slider-group">
+            <div class="card-row-between">
+              <label for="popupBackdropDimRange" class="tiny-label">Độ tối lớp phủ (Overlay)</label>
+              <strong id="popupBackdropDimVal" class="val-pill">18%</strong>
+            </div>
+            <input type="range" id="popupBackdropDimRange" min="0" max="80" step="2" value="18" class="emerald-range" />
+          </div>
+        </div>
+
+        <div class="card settings-block">
+          <div class="mini-section-title">🧠 Kết nối AI (Gemini / OpenAI)</div>
+          <div class="two-col-inputs">
+            <div>
+              <label class="tiny-label" for="aiProviderSelect">Nhà cung cấp</label>
+              <select id="aiProviderSelect" class="input">
+                <option value="gemini">Google Gemini</option>
+                <option value="openai">OpenAI / Groq</option>
+              </select>
+            </div>
+            <div>
+              <label class="tiny-label" for="aiModelInput">Model</label>
+              <input type="text" id="aiModelInput" class="input" placeholder="gemini-2.5-flash" />
+            </div>
+          </div>
+
+          <div id="openaiBaseGroup" class="hidden">
+            <label class="tiny-label" for="aiBaseUrlInput">OpenAI Base URL</label>
+            <input type="text" id="aiBaseUrlInput" class="input" placeholder="https://api.openai.com/v1" />
+          </div>
+
+          <label class="tiny-label" for="aiApiKeyInput">API Key (Lưu cục bộ)</label>
+          <div class="key-input-row">
+            <input type="password" id="aiApiKeyInput" class="input" placeholder="Dán API Key..." />
+            <button id="toggleKeyBtn" type="button" class="ghost-btn">Hiện</button>
+          </div>
+
+          <div class="btn-pair">
+            <button id="saveAiBtn" type="button" class="emerald-btn">Lưu AI</button>
+            <button id="testAiBtn" type="button" class="ghost-btn">⚡ Kiểm tra</button>
+          </div>
+          <div id="aiConnStatus" class="tiny-feedback"></div>
+        </div>
+
+        <div class="card settings-block">
+          <div class="card-row-between">
+            <span class="mini-section-title">⌨ Phím tắt nhanh</span>
+            <button id="resetShortcutsBtn" type="button" class="text-link-btn">Mặc định</button>
+          </div>
+          <div class="shortcut-mapper-list">
+            <div class="sc-row">
+              <span>Bật / tắt Tele Language</span>
+              <button type="button" class="sc-bind-btn" data-sc-action="toggleMasterPower">Alt+Shift+H</button>
+            </div>
+            <div class="sc-row">
+              <span>Tách cụm từ phụ đề</span>
+              <button type="button" class="sc-bind-btn" data-sc-action="togglePhraseChunking">Alt+Shift+S</button>
+            </div>
+            <div class="sc-row">
+              <span>Dịch nhanh Web / Phụ đề</span>
+              <button type="button" class="sc-bind-btn" data-sc-action="toggleQuickTranslate">Alt+Shift+T</button>
+            </div>
+            <div class="sc-row">
+              <span>Lưu nhanh từ đang trỏ</span>
+              <button type="button" class="sc-bind-btn" data-sc-action="saveHoveredVocab">Alt+Shift+D</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card settings-block">
+          <div class="card-row-between">
+            <div>
+              <div class="mini-section-title">📦 Sao lưu Ngoại tuyến (.JSON) &amp; Cache</div>
+              <div id="cacheStatsText" class="tiny-muted">0 mục • 0 KB</div>
+            </div>
+            <button id="clearCacheBtn" type="button" class="ghost-btn">Xóa Cache</button>
+          </div>
+          <div class="btn-trio">
+            <button id="popupExportJsonBtn" type="button" class="ghost-btn" title="Xuất toàn bộ dữ liệu học ra tệp .JSON">⬇ Xuất .JSON</button>
+            <button id="popupImportBtn" type="button" class="ghost-btn" title="Nhập tệp .JSON hoặc .CSV để khôi phục">⬆ Nhập .JSON</button>
+            <button id="popupExportCsvBtn" type="button" class="ghost-btn" title="Xuất sổ từ định dạng Anki/Quizlet .CSV">⬇ Anki .CSV</button>
+          </div>
+          <input type="file" id="popupImportInput" accept=".json,.csv" class="hidden" />
+        </div>
+
+        <div class="card dev-card">
+          <div class="dev-info-top">
+            <div class="dev-avatar">LT</div>
+            <div class="dev-details">
+              <div class="dev-name">Lee Quang Thang</div>
+              <div class="dev-role">Author • Tele Language v1.2 (Build 5.7.5) • Stability &amp; Release Edition</div>
+              <div class="dev-email">thang13108@gmail.com</div>
+            </div>
+          </div>
+          <div class="dev-actions">
+            <button id="copyDevEmailBtn" type="button" class="ghost-btn">📋 Copy Email</button>
+            <a id="popupSendFeedbackBtn" href="mailto:thang13108@gmail.com?subject=%5BTele%20Language%5D%20Feedback" target="_blank" rel="noopener noreferrer" class="emerald-btn link-as-btn">✉ Góp ý</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-dock" aria-label="Điều hướng chính">
+      <button type="button" class="dock-btn active" data-tab="control">
+        <span class="dock-icon">🌊</span>
+        <span>Phiên học</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="styler">
+        <span class="dock-icon">🎨</span>
+        <span>Phụ đề</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="settings">
+        <span class="dock-icon">⚙</span>
+        <span>Cài đặt</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="pwa/chrome_pwa_bridge.js"></script>
+  <script src="core/copyright_guard.js"></script>
+  <script src="core/error_handler.js"></script>
+  <script src="core/storage_schema.js"></script>
+  <script src="core/cloud_config.js"></script>
+  <script src="core/account_sync.js"></script>
+  <script src="core/voice_studio.js"></script>
+  <script src="core/theme_worlds.js"></script>
+  <script src="core/learning_tracks.js"></script>
+  <script src="core/mascot_engine.js"></script>
+  <script src="core/subtitle_styler.js"></script>
+  <script src="core/studio_motion.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

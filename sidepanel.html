@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="icons/icon48.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tele Language v1.2 — Stability &amp; Release Edition</title>
+  <link rel="stylesheet" href="fonts/studio-fonts.css" />
+  <link rel="stylesheet" href="sidepanel.css" />
+  <link rel="stylesheet" href="studio_motion.css" />
+</head>
+<body>
+  <div id="outerAmbientBackdrop" class="outer-ambient-backdrop" aria-hidden="true">
+    <div class="outer-ambient-dim"></div>
+  </div>
+
+  <div class="sp-shell">
+    <!-- HEADER (2-Row Ergonomic Layout for 320px–360px Side Panel — Zero Overlap) -->
+    <header class="sp-header sp-header-two-rows">
+      <div class="sp-header-row-top">
+        <div class="sp-brand" id="spOpenWorkspaceBtn" role="button" tabindex="0" title="Mở toàn màn hình Tele Language Studio">
+          <div id="spMascotMount" class="sp-mascot-slot">
+            <img src="icons/icon48.png" alt="Tele Language" class="sp-logo" />
+          </div>
+          <div class="sp-brand-meta">
+            <div class="sp-title-row">
+              <strong>Tele Language</strong>
+              <span class="sp-ver" title="Tele Language v1.2 Flagship (Build 5.7.5)">v1.2</span>
+            </div>
+            <span id="spActiveHostLabel" class="sp-sub">Sẵn sàng đồng bộ</span>
+          </div>
+        </div>
+        <button id="spFullHubBtn" type="button" class="sp-hub-btn" title="Mở Không gian Học toàn màn hình">Studio ↗</button>
+      </div>
+
+      <div class="sp-header-row-tools">
+        <div class="sp-header-pills-left">
+          <button id="spToggleLiveParallelBtn" type="button" class="sp-tts-pill-btn" title="Mở nhanh Dịch Song Song Thời Gian Thực ngay trong Side Panel">⚡ Song song</button>
+          <button id="spAutoPauseToggleBtn" type="button" class="sp-tts-pill-btn" title="Bật / Tắt tự dừng cuối câu gợi ý từ mới vừa sức (i + 1) trên Video">⏸ i+1: Tắt</button>
+          <button id="spOpenTtsStudioBtn" type="button" class="sp-tts-pill-btn" title="Mở Phòng thu Đọc Văn Bản Tự Nhiên không giới hạn từ">🎧 TTS</button>
+        </div>
+        <div class="sp-header-icons-right">
+          <button id="spThemeToggleBtn" type="button" class="sp-icon-btn" title="Chuyển chế độ Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          </button>
+          <button id="spLogoutQuickBtn" type="button" class="sp-icon-btn" title="Đăng xuất &amp; xóa dữ liệu trên máy này" aria-label="Đăng xuất">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 5-LANGUAGE INLINE SVG FLAG SWITCHER -->
+    <div id="spLanguageFlagMount" class="sp-lang-flag-strip"></div>
+
+    <!-- COMPACT UNIFIED LEARNING METRICS BAR -->
+    <div id="spStatsSummaryBar" class="sp-stats-strip">
+      <div class="sp-stat-cell"><small>Đã học</small><strong id="spStatTotalWords">0</strong></div>
+      <div class="sp-stat-cell"><small>Cần ôn</small><strong id="spStatDueToday" class="sp-accent-txt">0</strong></div>
+      <div class="sp-stat-cell"><small>Ghi nhớ</small><strong id="spStatRetentionPct">100%</strong></div>
+      <div class="sp-stat-cell"><small>Tích lũy</small><strong id="spStatStudyMins">0p</strong></div>
+    </div>
+
+    <!-- 4 ERGONOMIC SIDE PANEL TABS (Zero Overflow) -->
+    <nav class="sp-tabs" aria-label="Chế độ Side Panel">
+      <button type="button" class="sp-tab active" data-sptab="lookup_quiz"><span>Tra &amp; Đề</span></button>
+      <button type="button" class="sp-tab" data-sptab="sm2_quick"><span>Ôn SM-2</span><span id="spDueBadge" class="sp-mini-cnt">0</span></button>
+      <button type="button" class="sp-tab" data-sptab="analyze_para"><span>Ngữ pháp</span></button>
+      <button type="button" class="sp-tab" data-sptab="page_vocab"><span>Trang này</span><span id="spPageCntBadge" class="sp-mini-cnt">0</span></button>
+    </nav>
+
+    <!-- MAIN SCROLLABLE BODY -->
+    <main class="sp-main">
+      <!-- TAB 1: DIRECT LOOKUP & MULTI-QUESTION EXAM SOLVER -->
+      <section id="sptab-lookup_quiz" class="sp-view active">
+        <div class="sp-card">
+          <div class="sp-row-between">
+            <span class="sp-kicker">TRA CỨU TỪ VỰNG &amp; GIẢI ĐỀ NHIỀU CÂU</span>
+            <select id="spTargetLangSelect" class="sp-select" title="Ngôn ngữ đích">
+              <option value="vi">[VI] Tiếng Việt</option>
+              <option value="en">[EN] English</option>
+              <option value="zh-CN">[ZH] 中文</option>
+              <option value="ja">[JA] 日本語</option>
+              <option value="ko">[KO] 한국어</option>
+              <option value="fr">[FR] Français</option>
+              <option value="de">[DE] Deutsch</option>
+              <option value="es">[ES] Español</option>
+              <option value="ru">[RU] Русский</option>
+              <option value="th">[TH] ไทย</option>
+            </select>
+          </div>
+
+          <button id="spGrabSelectionBtn" type="button" class="sp-grab-btn">
+            📥 Lấy từ / bài tập dài đang bôi đen trên trang Web
+          </button>
+
+          <textarea id="spLookupInput" class="sp-textarea" rows="4" placeholder="Nhập từ vựng cần tra (tự nhận diện từ gốc &amp; sửa chính tả) HOẶC dán bài đọc / đề thi gồm nhiều câu trắc nghiệm liên tiếp để giải trọn bộ..."></textarea>
+
+          <div class="sp-btn-row">
+            <button id="spRunLookupBtn" type="button" class="sp-btn primary">🔍 Tra nghĩa &amp; Họ từ</button>
+            <button id="spRunQuizSolveBtn" type="button" class="sp-btn secondary">🧠 Giải trọn bộ đề</button>
+          </div>
+        </div>
+
+        <div id="spLookupResultMount" class="sp-result-stack"></div>
+      </section>
+
+      <!-- TAB 2: QUICK SM-2 FLASHCARD REVIEWER -->
+      <section id="sptab-sm2_quick" class="sp-view">
+        <div id="spSm2StageMount" class="sp-result-stack"></div>
+      </section>
+
+      <!-- TAB 3: FOCUSED GRAMMAR & PARAPHRASE STUDIO -->
+      <section id="sptab-analyze_para" class="sp-view">
+        <div class="sp-card">
+          <div class="sp-row-between">
+            <span class="sp-kicker">NGỮ PHÁP ĐÚNG TRỌNG TÂM &amp; PARAPHRASE</span>
+            <button id="spGrabForParaBtn" type="button" class="sp-link-btn">Lấy phần bôi đen</button>
+          </div>
+          <textarea id="spParaInput" class="sp-textarea" rows="3" placeholder="Dán từ/cụm từ hoặc câu tiếng Anh cần giải thích ngữ pháp hoặc viết lại (Paraphrase)..."></textarea>
+          <div class="sp-btn-row">
+            <button id="spRunStructureBtn" type="button" class="sp-btn secondary">📐 Giải thích ngữ pháp</button>
+            <button id="spRunParaphraseBtn" type="button" class="sp-btn primary">🔄 Paraphrase 3 kiểu</button>
+          </div>
+        </div>
+        <div id="spParaResultMount" class="sp-result-stack"></div>
+      </section>
+
+      <!-- TAB 4: VOCABULARY SAVED ON CURRENT WEBPAGE -->
+      <section id="sptab-page_vocab" class="sp-view">
+        <div class="sp-card">
+          <div class="sp-row-between">
+            <div>
+              <span class="sp-kicker">SỔ TỪ VỰNG TRÊN TRANG HIỆN TẠI</span>
+              <div id="spCurrentDomainTitle" class="sp-domain-name">Tất cả trang gần đây</div>
+            </div>
+            <div class="sp-btn-row" style="gap:5px;">
+              <button id="spToggleScopeBtn" type="button" class="sp-mini-outline">Xem toàn bộ</button>
+              <button id="spExportPageCsvBtn" type="button" class="sp-mini-outline">⬇ CSV</button>
+            </div>
+          </div>
+          <button id="spQuickSaveSelectionBtn" type="button" class="sp-grab-btn">
+            + Lưu nhanh từ đang bôi đen trên trang vào SM-2
+          </button>
+        </div>
+
+        <div id="spPageVocabListMount" class="sp-result-stack"></div>
+      </section>
+
+      <!-- TAB 5: COMPACT LIVE PARALLEL TRANSLATOR -->
+      <section id="sptab-live_parallel" class="sp-view">
+        <div class="sp-card sp-lp-card">
+          <div class="sp-row-between">
+            <span class="sp-kicker">⚡ DỊCH SONG SONG THỜI GIAN THỰC</span>
+            <button id="spOpenFullParallelBtn" type="button" class="sp-link-btn" title="Mở chế độ 2 cột rộng trên Studio">Mở rộng ↗</button>
+          </div>
+          <div class="sp-lp-lang-bar">
+            <span id="spLpSourceBadge" class="sp-lp-src-chip">[VI] Tiếng Việt</span>
+            <button id="spLpSwapBtn" type="button" class="sp-mini-outline" title="Đảo chiều ngôn ngữ">⇄</button>
+            <div class="sp-lp-target-wrap">
+              <input id="spLpLangSearch" type="text" class="sp-lp-search" placeholder="🔍 Lọc ngôn ngữ..." />
+              <select id="spLpTargetSelect" class="sp-select" title="Chọn ngôn ngữ dịch ra"></select>
+            </div>
+          </div>
+          <textarea id="spLpInput" class="sp-textarea" rows="4" placeholder="Gõ tiếng Việt vào đây — bản dịch sẽ hiện song song tức thì theo từng dòng bên dưới..."></textarea>
+          <div class="sp-row-between">
+            <span id="spLpStatus" class="sp-lp-status">Sẵn sàng • Gõ tới đâu dịch tới đó</span>
+            <div style="display:flex;gap:4px;">
+              <button id="spLpClearBtn" type="button" class="sp-mini-outline">✕ Xóa</button>
+              <button id="spLpCopyBtn" type="button" class="sp-mini-outline">📋 Copy</button>
+              <button id="spLpSpeakBtn" type="button" class="sp-mini-outline">🔊 Nghe</button>
+              <button id="spLpSaveSm2Btn" type="button" class="sp-mini-outline">⭐ SM-2</button>
+            </div>
+          </div>
+          <div id="spLpOutputBox" class="sp-lp-output">
+            <div class="sp-lp-empty">Bản dịch song song từng dòng sẽ xuất hiện ngay tại đây...</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sp-footer">
+      <span>Tele Language v1.2 (Build 5.7.5) • Stability &amp; Release Edition • Lee Quang Thang</span>
+      <div style="display:inline-flex;align-items:center;gap:8px;flex-shrink:0;"><button id="spOpenDictationBtn" type="button" class="sp-link-btn" title="Mở Phòng Nghe Chép &amp; Shadowing 2 Cột">✍️ Nghe chép ↗</button><button id="spOpenIpaBtn" type="button" class="sp-link-btn">44 Âm IPA ↗</button></div>
+    </footer>
+  </div>
+
+  <script src="pwa/chrome_pwa_bridge.js"></script>
+  <script src="core/copyright_guard.js"></script>
+  <script src="core/error_handler.js"></script>
+  <script src="core/storage_schema.js"></script>
+  <script src="core/cloud_config.js"></script>
+  <script src="core/account_sync.js"></script>
+  <script src="core/voice_studio.js"></script>
+  <script src="core/mascot_engine.js"></script>
+  <script src="core/theme_worlds.js"></script>
+  <script src="core/learning_tracks.js"></script>
+  <script src="core/vocab_visuals.js"></script>
+  <script src="core/deep_dictionary.js"></script>
+  <script src="core/tts_multilang_studio.js"></script>
+  <script src="core/grammar_exam_bank.js"></script>
+  <script src="core/grammar_exam_runner.js"></script>
+  <script src="core/grammar_hub.js"></script>
+  <script src="core/lemma_quiz_solver.js"></script>
+  <script src="core/studio_motion.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

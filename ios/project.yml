@@ -1,0 +1,89 @@
+name: TeleLanguage
+options:
+  bundleIdPrefix: com.leequangthang
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.4"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.2"
+    CURRENT_PROJECT_VERSION: "605"
+    SWIFT_VERSION: "5.9"
+    GENERATE_INFOPLIST_FILE: NO
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  TeleLanguageApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: TeleLanguageApp
+        excludes:
+          - "WebBundle"
+          - "WebBundle/**"
+          - "Info.plist"
+          - "*.entitlements"
+      - path: TeleLanguageApp/WebBundle
+        type: folder
+    info:
+      path: TeleLanguageApp/Info.plist
+    entitlements:
+      path: TeleLanguageApp/TeleLanguageApp.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.leequangthang.telelanguage
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_FILE: TeleLanguageApp/Info.plist
+    dependencies:
+      - target: TeleLanguageSafariExtension
+        embed: true
+      - target: TeleLanguageActionExtension
+        embed: true
+
+  TeleLanguageSafariExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: TeleLanguageSafariExtension
+        excludes:
+          - "Resources"
+          - "Resources/**"
+          - "Info.plist"
+          - "*.entitlements"
+      - path: TeleLanguageSafariExtension/Resources
+        type: folder
+    info:
+      path: TeleLanguageSafariExtension/Info.plist
+    entitlements:
+      path: TeleLanguageSafariExtension/TeleLanguageSafariExtension.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.leequangthang.telelanguage.SafariExtension
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_FILE: TeleLanguageSafariExtension/Info.plist
+    dependencies:
+      - sdk: SafariServices.framework
+
+  TeleLanguageActionExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Shared
+      - path: TeleLanguageActionExtension
+        excludes:
+          - "Info.plist"
+          - "*.entitlements"
+    info:
+      path: TeleLanguageActionExtension/Info.plist
+    entitlements:
+      path: TeleLanguageActionExtension/TeleLanguageActionExtension.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.leequangthang.telelanguage.ActionExtension
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_FILE: TeleLanguageActionExtension/Info.plist

@@ -1,0 +1,129 @@
+/* =========================================================================
+   Tele Language v5.5 — AIO Stationery Host-Page Injected Stylesheet
+   Author: Lee Quang Thang (thang13108@gmail.com)
+   ========================================================================= */
+
+:root {
+  --tele-sub-en-color: #ffffff;
+  --tele-sub-vi-color: #fde68a;
+  --tele-sub-box-bg: rgba(28, 24, 19, 0.86);
+  --tele-sub-box-border: rgba(234, 220, 193, 0.34);
+  --tele-sub-box-blur: 10px;
+  --tele-sub-box-shadow: 0 12px 32px rgba(0, 0, 0, 0.50);
+  --tele-sub-hl-bg: rgba(212, 96, 58, 0.26);
+  --tele-sub-hl-border: rgba(247, 216, 198, 0.72);
+  --tele-sub-hl-text: #fed7aa;
+  --tele-sub-dict-color: #fbbf24;
+  --tele-sub-dict-border: rgba(251, 191, 36, 0.72);
+  --tele-sub-edge-shadow: 0 2px 6px rgba(0, 0, 0, 0.92), 0 1px 2px rgba(0, 0, 0, 0.85);
+  --tele-sub-edge-stroke: 0px transparent;
+  --tele-sub-font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --tele-sub-font-size: 22px;
+  --tele-sub-vi-size: 17.5px;
+  --tele-sub-bottom-offset: 66px;
+}
+
+html.halow-hide-native-subs .ytp-caption-window-container,
+html.halow-hide-native-subs .ytp-caption-window-container *,
+html.halow-hide-native-subs .caption-window,
+html.halow-hide-native-subs .ytp-caption-segment,
+html.halow-hide-native-subs .player-timedtext,
+html.tele-hide-native-subs .ytp-caption-window-container,
+html.tele-hide-native-subs .ytp-caption-window-container *,
+html.tele-hide-native-subs .caption-window,
+html.tele-hide-native-subs .ytp-caption-segment,
+html.tele-hide-native-subs .player-timedtext,
+#movie_player.tele-bilingual-sub-active .ytp-caption-window-container,
+#movie_player.tele-bilingual-sub-active .ytp-caption-window-container *,
+#movie_player.tele-bilingual-sub-active .caption-window,
+#movie_player.tele-bilingual-sub-active .ytp-caption-segment,
+html.tele-hide-native-subs .rc-VideoMiniPlayer caption,
+html.tele-hide-native-subs video::cue {
+  opacity: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  color: transparent !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+/* Bilingual Web Paragraph Translation Blocks — Scoped & Isolated */
+.halow-bilingual-block {
+  display: block !important;
+  box-sizing: border-box !important;
+  margin: 6px 0 4px 0 !important;
+  padding: 7px 13px !important;
+  border-left: 3.5px solid #4B6BFB !important;
+  border-radius: 0 10px 10px 0 !important;
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: max(13.5px, 0.92em) !important;
+  font-weight: 460 !important;
+  font-style: normal !important;
+  line-height: 1.58 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  text-align: start !important;
+  word-break: break-word !important;
+  transition: opacity 0.16s ease, transform 0.16s ease !important;
+  animation: teleBilingualSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+.halow-bilingual-block.halow-bilingual-heading {
+  font-size: clamp(13.5px, 0.68em, 19px) !important;
+  font-weight: 680 !important;
+  margin-top: 5px !important;
+  padding: 5px 11px !important;
+}
+
+td > .halow-bilingual-block,
+th > .halow-bilingual-block {
+  padding: 4px 8px !important;
+  margin-top: 4px !important;
+  font-size: max(12px, 0.88em) !important;
+}
+
+.halow-bilingual-block.halow-bilingual-on-light {
+  color: #1E293B !important;
+  background: rgba(241, 245, 255, 0.88) !important;
+  border-top: 1px solid rgba(75, 107, 251, 0.18) !important;
+  border-right: 1px solid rgba(75, 107, 251, 0.18) !important;
+  border-bottom: 1px solid rgba(75, 107, 251, 0.18) !important;
+}
+
+.halow-bilingual-block.halow-bilingual-on-dark {
+  color: #E2E8F0 !important;
+  background: rgba(99, 116, 255, 0.13) !important;
+  border-left-color: #818CF8 !important;
+  border-top: 1px solid rgba(129, 140, 248, 0.22) !important;
+  border-right: 1px solid rgba(129, 140, 248, 0.22) !important;
+  border-bottom: 1px solid rgba(129, 140, 248, 0.22) !important;
+}
+
+/* Passive Saved Vocabulary Highlighter on Webpages */
+mark.halow-saved-word-hl {
+  background: rgba(234, 220, 193, 0.45) !important;
+  color: inherit !important;
+  font: inherit !important;
+  border-bottom: 1.5px dashed #D4603A !important;
+  border-radius: 4px;
+  padding: 0 2px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+mark.halow-saved-word-hl:hover {
+  background: rgba(247, 216, 198, 0.65) !important;
+  border-bottom-color: #B24826 !important;
+}
+
+@keyframes teleBilingualSlideIn {
+  from { opacity: 0; transform: translate3d(0, 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halow-bilingual-block {
+    animation: none !important;
+  }
+}

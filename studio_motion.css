@@ -1,0 +1,1620 @@
+/* =========================================================================
+   Tele Language v1.2 (Build 6.0.5) — Tactile Storybook, 60fps Spatial Studio,
+   Living Ambient Backdrop 2.0 & Living Companion 24/24 Stylesheet
+   Author: Lee Quang Thang (thang13108@gmail.com)
+   ========================================================================= */
+
+:root {
+  /* 4.1. Standardized 60fps Easing & Duration Tokens */
+  --tele-ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --tele-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --tele-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --tele-ease-sym: cubic-bezier(0.65, 0, 0.35, 1);
+  --tele-dur-fast: 150ms;
+  --tele-dur-base: 260ms;
+  --tele-dur-slow: 460ms;
+
+  /* Backward-compatible aliases */
+  --tele-ease-spring: var(--tele-ease-smooth);
+  --tele-ease-snappy: var(--tele-ease-expo);
+  --tele-ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  --tele-glow-indigo: rgba(75, 107, 251, 0.24);
+  --tele-rim-light: rgba(255, 255, 255, 0.82);
+  --tele-spot-color: rgba(75, 107, 251, 0.075);
+  --tele-btn-shadow-color: rgba(15, 23, 42, 0.24);
+  --tele-primary-shadow-color: rgba(30, 58, 138, 0.38);
+  --tele-card-elev-hover: 0 14px 30px -8px rgba(15, 23, 42, 0.12), 0 3px 0 rgba(15, 23, 42, 0.08);
+  --bulb-x: 92%;
+  --bulb-y: 30px;
+  --bulb-r: 1800px;
+}
+
+html[data-theme="dark"] {
+  --tele-glow-indigo: rgba(99, 116, 255, 0.28);
+  --tele-rim-light: rgba(255, 255, 255, 0.085);
+  --tele-spot-color: rgba(99, 116, 255, 0.11);
+  --tele-btn-shadow-color: rgba(2, 6, 23, 0.72);
+  --tele-primary-shadow-color: rgba(4, 9, 26, 0.78);
+  --tele-card-elev-hover: 0 18px 36px -10px rgba(3, 7, 18, 0.56), 0 3px 0 rgba(2, 6, 23, 0.65);
+}
+
+/* Warm Stationery Themes Harmonization */
+html[data-world="aio-stationery"],
+html[data-world="warm-sunset"],
+html[data-world="coral-terracotta"],
+html[data-world="sunny-amber"] {
+  --tele-glow-indigo: rgba(212, 96, 58, 0.24);
+  --tele-spot-color: rgba(212, 96, 58, 0.07);
+  --tele-btn-shadow-color: rgba(120, 96, 58, 0.34);
+  --tele-primary-shadow-color: #9A3B1E;
+}
+
+/* =========================================================================
+   1. Crisp IPA, Monospace & Tabular Numeric Counters Across All Platforms
+   ========================================================================= */
+.fc-ipa,
+.tele-dq-phonetic,
+.tele-ipa-symbol,
+.tele-ipa-sym,
+.tele-ipa-card strong,
+.vocab-phonetic,
+.sp-phonetic,
+.tele-ilp-ipa {
+  font-family: "Tele IPA Sans", "Public Sans", "Noto Sans", sans-serif !important;
+  font-feature-settings: "cv05" 1, "calt" 1;
+}
+
+kbd,
+code,
+.kbd-tag,
+.tele-kbd-badge,
+.bento-kbd-hint,
+.dash-sc-btn,
+.sc-bind-btn {
+  font-family: "Tele Studio Mono", "Public Sans", monospace;
+}
+
+/* Enforce tabular-nums on all numeric readouts, timers, counters & XP */
+#smartTimerBigDigits,
+#sessionTimerText,
+#sbXpText,
+#sbLevelText,
+#streakTotalBadge,
+#navSessionBadge,
+#navVocabBadge,
+#navVideosBadge,
+#navMistakesBadge,
+#aiTutorScoreNum,
+.hero-ring-pct,
+.sb-count-pill,
+.sb-quick-count,
+.xp-num,
+.sp-stat-cell strong,
+.sp-mini-cnt,
+.pastel-card-bottom strong,
+.kpi-card strong,
+.bento-stat-card strong,
+.smart-timer-big-digits,
+.tele-tabular-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================================
+   2. HẠNG MỤC 1 — "STUDY-CHILL STORYBOOK × TACTILE COMIC NEO-BRUTALISM"
+   ========================================================================= */
+html[data-world="studychill-storybook"] {
+  --tele-sb-ink: #13213B;
+  --tele-sb-shadow: #13213B;
+  --tele-sb-honey: #F2B84B;
+  --tele-sb-matcha: #8CB84A;
+  --tele-glow-indigo: rgba(242, 184, 75, 0.28);
+  --tele-spot-color: rgba(242, 184, 75, 0.14);
+  --tele-btn-shadow-color: #13213B;
+  --tele-primary-shadow-color: #13213B;
+  --card-shadow: 0 5px 0 #13213B;
+  --tele-card-elev-hover: 0 7px 0 #13213B;
+}
+
+html[data-world="studychill-storybook"][data-theme="dark"] {
+  --tele-sb-ink: #334E7B;
+  --tele-sb-shadow: #050C1A;
+  --tele-sb-honey: #F5C451;
+  --tele-sb-matcha: #4ADE80;
+  --tele-glow-indigo: rgba(245, 196, 81, 0.24);
+  --tele-spot-color: rgba(245, 196, 81, 0.11);
+  --tele-btn-shadow-color: #050C1A;
+  --tele-primary-shadow-color: #050C1A;
+  --card-shadow: 0 5px 0 #050C1A;
+  --tele-card-elev-hover: 0 7px 0 #050C1A;
+}
+
+html[data-world="studychill-storybook"] .sidebar {
+  border-right: 2px solid var(--tele-sb-ink) !important;
+  background-image: radial-gradient(rgba(19, 33, 59, 0.055) 1px, transparent 1px) !important;
+  background-size: 18px 18px !important;
+}
+
+html[data-world="studychill-storybook"][data-theme="dark"] .sidebar {
+  background-image: radial-gradient(rgba(148, 169, 204, 0.07) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+}
+
+html[data-world="studychill-storybook"] .top-bar.tele-v52-topbar,
+html[data-world="studychill-storybook"] .sp-header,
+html[data-world="studychill-storybook"] .top-header {
+  border-bottom: 2px solid var(--tele-sb-ink) !important;
+  box-shadow: 0 3px 0 rgba(19, 33, 59, 0.08) !important;
+}
+
+html[data-world="studychill-storybook"] .tele-pillar-subbar {
+  border-bottom: 1.8px solid var(--tele-sb-ink) !important;
+}
+
+html[data-world="studychill-storybook"] .pastel-feature-card,
+html[data-world="studychill-storybook"] .tele-panel-card,
+html[data-world="studychill-storybook"] .kpi-card,
+html[data-world="studychill-storybook"] .vocab-card,
+html[data-world="studychill-storybook"] .tele-desk-widget,
+html[data-world="studychill-storybook"] .bento-stat-card,
+html[data-world="studychill-storybook"] .sp-card,
+html[data-world="studychill-storybook"] .session-hero-card,
+html[data-world="studychill-storybook"] .xp-strip-card,
+html[data-world="studychill-storybook"] .smart-timer-mini-card,
+html[data-world="studychill-storybook"] .sb-streak-card,
+html[data-world="studychill-storybook"] .settings-panel-card {
+  border: 2px solid var(--tele-sb-ink) !important;
+  box-shadow: 0 5px 0 var(--tele-sb-shadow) !important;
+}
+
+html[data-world="studychill-storybook"] .pastel-feature-card:hover,
+html[data-world="studychill-storybook"] .vocab-card:hover,
+html[data-world="studychill-storybook"] .kpi-card:hover,
+html[data-world="studychill-storybook"] .tele-desk-widget:hover,
+html[data-world="studychill-storybook"] .bento-stat-card:hover {
+  border-color: var(--tele-sb-ink) !important;
+  box-shadow: 0 7px 0 var(--tele-sb-shadow) !important;
+}
+
+html[data-world="studychill-storybook"] .world-hero-banner {
+  border: 2px solid var(--tele-sb-ink) !important;
+  box-shadow: 0 6px 0 var(--tele-sb-shadow) !important;
+}
+
+html[data-world="studychill-storybook"] .modal-card,
+html[data-world="studychill-storybook"] .tele-corner-lookup-drawer,
+html[data-world="studychill-storybook"] .tele-instant-lookup-popover {
+  border: 2px solid var(--tele-sb-ink) !important;
+  box-shadow: 0 6px 0 var(--tele-sb-shadow) !important;
+}
+
+html[data-world="studychill-storybook"] .emerald-action-btn,
+html[data-world="studychill-storybook"] .hero-launch-btn,
+html[data-world="studychill-storybook"] .emerald-btn,
+html[data-world="studychill-storybook"] .sp-btn.primary {
+  background: var(--tele-sb-honey) !important;
+  color: #13213B !important;
+  font-weight: 800 !important;
+  border: 2px solid var(--tele-sb-ink) !important;
+  box-shadow: 0 3px 0 var(--tele-sb-shadow) !important;
+}
+
+html[data-world="studychill-storybook"] .outline-action-btn,
+html[data-world="studychill-storybook"] .icon-square-btn,
+html[data-world="studychill-storybook"] .icon-circle-btn,
+html[data-world="studychill-storybook"] .tele-subtab-btn,
+html[data-world="studychill-storybook"] .sb-cefr-btn,
+html[data-world="studychill-storybook"] .pill-badge,
+html[data-world="studychill-storybook"] .tele-corner-lookup-fab,
+html[data-world="studychill-storybook"] .sanc-jump-pill {
+  border: 1.8px solid var(--tele-sb-ink) !important;
+  box-shadow: 0 3px 0 var(--tele-sb-shadow) !important;
+}
+
+html[data-world="studychill-storybook"] .pill-badge.emerald,
+html[data-world="studychill-storybook"] .sb-micro-tag.new,
+html[data-world="studychill-storybook"] .sb-xp-fill {
+  background: var(--tele-sb-matcha) !important;
+  color: #0E1B10 !important;
+  font-weight: 800;
+}
+
+html[data-world="studychill-storybook"] .sb-nav-item.active {
+  background: var(--tele-sb-honey) !important;
+  color: #13213B !important;
+  border: 1.8px solid #13213B !important;
+  box-shadow: 0 3px 0 var(--tele-sb-shadow) !important;
+  font-weight: 800;
+}
+
+html[data-world="studychill-storybook"] .sb-nav-item.active .sb-count-pill {
+  background: #13213B !important;
+  color: #FFFDF8 !important;
+}
+
+/* =========================================================================
+   3. 3-PHASE MECHANICAL BUTTON PHYSICS & SPECULAR SHEEN (ALL THEMES)
+   ========================================================================= */
+.emerald-action-btn,
+.outline-action-btn,
+.tele-subtab-btn,
+.sb-cefr-btn,
+.hero-launch-btn,
+.emerald-btn,
+.sp-btn,
+.icon-square-btn,
+.icon-circle-btn,
+.sanc-jump-pill,
+.world-banner-pill {
+  position: relative;
+  will-change: transform;
+  transition:
+    transform var(--tele-dur-fast) var(--tele-ease-overshoot),
+    box-shadow var(--tele-dur-fast) var(--tele-ease-smooth),
+    background-color var(--tele-dur-fast) ease,
+    border-color var(--tele-dur-fast) ease,
+    color var(--tele-dur-fast) ease;
+}
+
+/* Phase 1: Resting Depth */
+.emerald-action-btn,
+.hero-launch-btn,
+.emerald-btn,
+.sp-btn.primary {
+  overflow: hidden;
+  box-shadow: 0 3px 0 var(--tele-primary-shadow-color), 0 8px 18px -6px var(--tele-glow-indigo);
+}
+
+.outline-action-btn,
+.tele-subtab-btn,
+.sb-cefr-btn {
+  box-shadow: 0 2px 0 var(--tele-btn-shadow-color);
+}
+
+/* Phase 2: Hover Lift (-2px, +2px bottom shadow, directional icon shift) */
+.emerald-action-btn:hover:not(:disabled),
+.hero-launch-btn:hover:not(:disabled),
+.emerald-btn:hover:not(:disabled),
+.sp-btn.primary:hover:not(:disabled) {
+  transform: translate3d(0, -2px, 0) !important;
+  box-shadow: 0 5px 0 var(--tele-primary-shadow-color), 0 12px 24px -6px var(--tele-glow-indigo) !important;
+}
+
+.outline-action-btn:hover:not(:disabled),
+.tele-subtab-btn:hover:not(:disabled),
+.sb-cefr-btn:hover:not(:disabled) {
+  transform: translate3d(0, -2px, 0) !important;
+  box-shadow: 0 4px 0 var(--tele-btn-shadow-color) !important;
+}
+
+html[data-world="studychill-storybook"] .emerald-action-btn:hover:not(:disabled),
+html[data-world="studychill-storybook"] .outline-action-btn:hover:not(:disabled),
+html[data-world="studychill-storybook"] .tele-subtab-btn:hover:not(:disabled),
+html[data-world="studychill-storybook"] .sb-cefr-btn:hover:not(:disabled),
+html[data-world="studychill-storybook"] .hero-launch-btn:hover:not(:disabled),
+html[data-world="studychill-storybook"] .sp-btn:hover:not(:disabled) {
+  box-shadow: 0 5px 0 var(--tele-sb-shadow) !important;
+}
+
+.emerald-action-btn svg,
+.outline-action-btn svg,
+.hero-launch-btn .launch-arrow,
+.pastel-feature-card .pastel-card-bottom span {
+  transition: transform var(--tele-dur-fast) var(--tele-ease-overshoot);
+}
+
+.emerald-action-btn:hover svg,
+.outline-action-btn:hover svg,
+.hero-launch-btn:hover .launch-arrow {
+  transform: translate3d(2px, 0, 0);
+}
+
+.pastel-feature-card:hover .pastel-card-bottom span {
+  transform: translate3d(2px, 0, 0);
+}
+
+/* Phase 3: Active Mechanical Bottom-Out (+2px press, 1px shadow in 90ms) */
+.emerald-action-btn:active:not(:disabled),
+.outline-action-btn:active:not(:disabled),
+.tele-subtab-btn:active:not(:disabled),
+.sb-cefr-btn:active:not(:disabled),
+.hero-launch-btn:active:not(:disabled),
+.emerald-btn:active:not(:disabled),
+.sp-btn:active:not(:disabled),
+.icon-square-btn:active:not(:disabled),
+.icon-circle-btn:active:not(:disabled),
+.sanc-jump-pill:active:not(:disabled) {
+  transform: translate3d(0, 2px, 0) !important;
+  box-shadow: 0 1px 0 var(--tele-btn-shadow-color) !important;
+  transition-duration: 90ms !important;
+}
+
+/* Specular Sheen Sweep Every 5s on Primary CTAs */
+@keyframes teleCtaSpecularSheen {
+  0%, 76% {
+    transform: translate3d(-160%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  96% {
+    transform: translate3d(380%, 0, 0) skewX(-24deg);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(390%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+#quickAddModalBtn,
+#toggleTimerRunBtn,
+.hero-launch-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+#quickAddModalBtn::after,
+#toggleTimerRunBtn::after,
+.hero-launch-btn::after {
+  content: "";
+  position: absolute;
+  top: -25%;
+  left: 0;
+  width: 42%;
+  height: 150%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.44) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-24deg);
+  animation: teleCtaSpecularSheen 5s var(--tele-ease-sym) infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Scalloped Stamp Pill Badge & Double Bézier Hero Wave Divider */
+.tele-scallop-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10.8px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: var(--accent-soft, rgba(75, 107, 251, 0.13));
+  color: var(--emerald);
+  border: 1.5px dashed var(--emerald);
+  box-shadow: 0 2px 0 rgba(19, 33, 59, 0.08);
+  transition: transform var(--tele-dur-fast) var(--tele-ease-overshoot);
+}
+
+html[data-world="studychill-storybook"] .tele-scallop-badge {
+  background: var(--tele-sb-honey);
+  color: #13213B;
+  border: 1.6px dashed #13213B;
+  box-shadow: 0 2px 0 var(--tele-sb-shadow);
+}
+
+.pastel-feature-card:hover .tele-scallop-badge {
+  transform: scale3d(1.06, 1.06, 1) rotate(-2deg);
+}
+
+.tele-scallop-badge svg {
+  flex-shrink: 0;
+}
+
+.tele-hero-bezier-wave {
+  display: block;
+  width: 100%;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 6px;
+  color: var(--emerald);
+  opacity: 0.52;
+  pointer-events: none;
+  overflow: visible;
+}
+
+html[data-world="studychill-storybook"] .tele-hero-bezier-wave {
+  color: var(--tele-sb-ink);
+  opacity: 0.72;
+}
+
+/* =========================================================================
+   4. HẠNG MỤC 2 — VIEW TRANSITION "BẬT BÓNG ĐÈN", SLIDING PILL & KINETIC TYPE
+   ========================================================================= */
+html.tele-bulb-vt::view-transition-group(root) {
+  animation-duration: 680ms;
+  animation-timing-function: var(--tele-ease-sym);
+}
+
+html.tele-bulb-vt::view-transition-old(root),
+html.tele-bulb-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  display: block;
+}
+
+html.tele-bulb-vt::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.tele-bulb-vt::view-transition-new(root) {
+  z-index: 9999;
+  animation: teleBulbCircleExpand 680ms var(--tele-ease-sym) both;
+}
+
+@keyframes teleBulbCircleExpand {
+  from {
+    clip-path: circle(0px at var(--bulb-x, 92%) var(--bulb-y, 30px));
+  }
+  to {
+    clip-path: circle(var(--bulb-r, 1800px) at var(--bulb-x, 92%) var(--bulb-y, 30px));
+  }
+}
+
+/* Sliding Active Pill for #pillarSubtabBar & #sidebarCefrPills */
+#pillarSubtabBar,
+#sidebarCefrPills {
+  position: relative;
+}
+
+.tele-sliding-pill-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pill-w, 0px);
+  height: var(--pill-h, 0px);
+  border-radius: 10px;
+  background: var(--emerald);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, width, height;
+  transform: translate3d(var(--pill-x, 0px), var(--pill-y, 0px), 0);
+  transition:
+    transform 340ms var(--tele-ease-overshoot),
+    width 280ms var(--tele-ease-overshoot),
+    height 240ms var(--tele-ease-expo),
+    opacity 160ms ease;
+  box-shadow: 0 3px 10px -2px var(--tele-glow-indigo);
+}
+
+.tele-sliding-pill-indicator.is-ready {
+  opacity: 1;
+}
+
+html[data-world="studychill-storybook"] .tele-sliding-pill-indicator {
+  background: var(--tele-sb-honey);
+  border: 1.8px solid var(--tele-sb-ink);
+  box-shadow: 0 2px 0 var(--tele-sb-shadow);
+}
+
+#pillarSubtabBar.has-sliding-pill .tele-subtab-btn,
+#sidebarCefrPills.has-sliding-pill .sb-cefr-btn {
+  position: relative;
+  z-index: 1;
+}
+
+#pillarSubtabBar.has-sliding-pill .tele-subtab-btn.active,
+#sidebarCefrPills.has-sliding-pill .sb-cefr-btn.active {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  color: #FFFFFF !important;
+}
+
+html[data-world="studychill-storybook"] #pillarSubtabBar.has-sliding-pill .tele-subtab-btn.active,
+html[data-world="studychill-storybook"] #sidebarCefrPills.has-sliding-pill .sb-cefr-btn.active {
+  color: #13213B !important;
+}
+
+/* Kinetic Staggered Typography & Highlight Sweep */
+@keyframes teleCharSpringPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 11px, 0) scale3d(0.88, 0.88, 1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale3d(1.03, 1.03, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes teleKeywordSweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.tele-kinetic-token {
+  display: inline-block;
+  will-change: transform, opacity;
+  animation: teleCharSpringPop 420ms var(--tele-ease-overshoot) both;
+  animation-delay: calc(var(--ch-i, 0) * 36ms);
+}
+
+.tele-kinetic-highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.tele-kinetic-highlight::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 1px;
+  height: 0.32em;
+  border-radius: 4px;
+  background: rgba(250, 204, 21, 0.42);
+  transform-origin: left center;
+  animation: teleKeywordSweep 520ms var(--tele-ease-expo) 180ms both;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#sessionBannerHeadline .tele-kinetic-highlight::after {
+  background: var(--accent-soft, rgba(75, 107, 251, 0.24));
+}
+
+html[data-world="studychill-storybook"] #sessionBannerHeadline .tele-kinetic-highlight::after {
+  background: rgba(242, 184, 75, 0.55);
+}
+
+/* Upgraded 5-Pillar Section & Card Cascade (38ms stagger) */
+@keyframes teleSectionReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale3d(0.992, 0.992, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes teleCardCascade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale3d(0.985, 0.985, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+.tele-motion-reveal {
+  animation: teleSectionReveal 340ms var(--tele-ease-expo) both;
+}
+
+.tele-stagger-item {
+  animation: teleCardCascade 400ms var(--tele-ease-smooth) both;
+  animation-delay: calc(var(--tele-stagger-i, 0) * 38ms);
+}
+
+.tab-view.active,
+.sp-view.active {
+  animation: teleSectionReveal var(--tele-dur-base) var(--tele-ease-expo) both;
+}
+
+/* Modal, Popover & Drawer Pop-In + Graceful 180ms Exit (.is-closing) */
+@keyframes teleModalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes teleModalBackdropOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes teleModalCardPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale3d(0.95, 0.95, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes teleGracefulExit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale3d(0.96, 0.96, 1);
+  }
+}
+
+.modal-backdrop:not(.hidden) {
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  animation: teleModalBackdropIn 200ms ease-out both;
+}
+
+.modal-backdrop:not(.hidden) .modal-card {
+  animation: teleModalCardPop 280ms var(--tele-ease-overshoot) both;
+}
+
+.modal-backdrop.is-closing {
+  pointer-events: none !important;
+  animation: teleModalBackdropOut 180ms var(--tele-ease-expo) forwards !important;
+}
+
+.modal-backdrop.is-closing .modal-card {
+  animation: teleGracefulExit 180ms var(--tele-ease-expo) forwards !important;
+}
+
+.tele-corner-lookup-drawer:not(.hidden),
+.tele-instant-lookup-popover:not(.hidden) {
+  animation: teleModalCardPop 240ms var(--tele-ease-overshoot) both;
+}
+
+.tele-corner-lookup-drawer.is-closing,
+.tele-instant-lookup-popover.is-closing {
+  pointer-events: none !important;
+  animation: teleGracefulExit 180ms var(--tele-ease-expo) forwards !important;
+}
+
+/* Interactive Bento Card Spotlight & Perspective Lift */
+.pastel-feature-card,
+.tele-panel-card,
+.kpi-card,
+.vocab-card,
+.tele-desk-widget,
+.tele-daily-quote-card,
+.bento-stat-card,
+.sp-card {
+  position: relative;
+  transition:
+    transform var(--tele-dur-base) var(--tele-ease-smooth),
+    box-shadow var(--tele-dur-base) var(--tele-ease-smooth),
+    border-color 200ms ease;
+}
+
+.pastel-feature-card {
+  overflow: hidden;
+  will-change: transform;
+  transform: perspective(1100px) rotateX(var(--tele-tilt-x, 0deg)) rotateY(var(--tele-tilt-y, 0deg)) translate3d(0, var(--tele-lift-y, 0px), 0);
+}
+
+.pastel-feature-card:hover {
+  --tele-lift-y: -4px;
+  box-shadow: var(--tele-card-elev-hover);
+}
+
+.pastel-feature-card::before,
+.kpi-card::before,
+.vocab-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--tele-spot-x, 50%) var(--tele-spot-y, 0%),
+    var(--tele-spot-color),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 240ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pastel-feature-card:hover::before,
+.kpi-card:hover::before,
+.vocab-card:hover::before {
+  opacity: 1;
+}
+
+.pastel-feature-card > *,
+.kpi-card > *,
+.vocab-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.vocab-card:hover,
+.kpi-card:hover,
+.tele-desk-widget:hover,
+.bento-stat-card:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: var(--tele-card-elev-hover);
+}
+
+.bento-soft-icon {
+  transition: transform 240ms var(--tele-ease-overshoot);
+}
+
+.pastel-feature-card:hover .bento-soft-icon {
+  transform: scale3d(1.1, 1.1, 1) rotate(-4deg);
+}
+
+/* =========================================================================
+   5. HẠNG MỤC 3 — LIVING AMBIENT BACKDROP 2.0 & 3-LAYER PARALLAX
+   ========================================================================= */
+#appLayout {
+  --mx: 0;
+  --my: 0;
+}
+
+.tele-ambient-stage-v2 {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  contain: layout style paint;
+}
+
+.main-workspace,
+aside#leftSidebar {
+  position: relative;
+  z-index: 1;
+}
+
+/* Layer 1: Far Halo Aura (-18px) */
+.tele-ambient-layer-far {
+  position: absolute;
+  inset: -40px;
+  will-change: transform;
+  transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--my, 0) * -14px), 0);
+  transition: transform 140ms linear;
+}
+
+/* Layer 2: Midground Motifs (+12px) */
+.tele-ambient-layer-mid {
+  position: absolute;
+  inset: -24px;
+  will-change: transform;
+  transform: translate3d(calc(var(--mx, 0) * 12px), calc(var(--my, 0) * 9px), 0);
+  transition: transform 140ms linear;
+}
+
+/* Layer 3: Foreground Hero Props (-8px) */
+.world-hero-banner .world-hero-glass-card,
+.world-hero-banner .tele-hero-parallax-fg {
+  will-change: transform;
+  transform: translate3d(calc(var(--mx, 0) * -8px), calc(var(--my, 0) * -5px), 0);
+}
+
+/* Adaptive Atmospheric Particles (Pure GPU transform & opacity) */
+@keyframes teleCloudDrift {
+  0% { transform: translate3d(-8vw, 0, 0); opacity: 0.72; }
+  50% { transform: translate3d(4vw, -6px, 0); opacity: 0.92; }
+  100% { transform: translate3d(-8vw, 0, 0); opacity: 0.72; }
+}
+
+@keyframes teleBirdGlide {
+  0% { transform: translate3d(-6vw, 4px, 0) rotate(-3deg) scale(0.95); opacity: 0.55; }
+  50% { transform: translate3d(5vw, -8px, 0) rotate(3deg) scale(1.04); opacity: 0.85; }
+  100% { transform: translate3d(-6vw, 4px, 0) rotate(-3deg) scale(0.95); opacity: 0.55; }
+}
+
+@keyframes teleStarTwinkle {
+  0%, 100% { transform: scale3d(0.78, 0.78, 1) rotate(0deg); opacity: 0.28; }
+  50% { transform: scale3d(1.18, 1.18, 1) rotate(16deg); opacity: 0.92; }
+}
+
+@keyframes telePetalFloat {
+  0% { transform: translate3d(0, -14px, 0) rotate(0deg); opacity: 0.25; }
+  50% { transform: translate3d(18px, 16px, 0) rotate(26deg); opacity: 0.75; }
+  100% { transform: translate3d(-8px, 34px, 0) rotate(-12deg); opacity: 0.22; }
+}
+
+@keyframes teleOrbBreathe {
+  0%, 100% { transform: translate3d(0, 0, 0) scale3d(0.88, 0.88, 1); opacity: 0.22; }
+  50% { transform: translate3d(10px, -12px, 0) scale3d(1.16, 1.16, 1); opacity: 0.68; }
+}
+
+@keyframes teleOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes teleSunbeamPulse {
+  0%, 100% { opacity: 0.22; transform: rotate(24deg) scaleY(0.98); }
+  50% { opacity: 0.46; transform: rotate(26deg) scaleY(1.04); }
+}
+
+.tele-atmo-item {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.tele-atmo-cloud {
+  color: rgba(255, 255, 255, 0.85);
+  filter: drop-shadow(0 3px 0 rgba(19, 33, 59, 0.08));
+  animation: teleCloudDrift var(--atmo-dur, 9s) ease-in-out infinite;
+}
+
+html[data-world="studychill-storybook"][data-theme="light"] .tele-atmo-cloud {
+  color: #FFFFFF;
+  filter: drop-shadow(0 2px 0 rgba(19, 33, 59, 0.16));
+}
+
+.tele-atmo-bird {
+  color: var(--text-soft, #334155);
+  opacity: 0.55;
+  animation: teleBirdGlide var(--atmo-dur, 8.5s) ease-in-out infinite;
+}
+
+.tele-atmo-star {
+  color: var(--tele-sb-honey, #F59E0B);
+  animation: teleStarTwinkle var(--atmo-dur, 4.8s) ease-in-out infinite;
+}
+
+.tele-atmo-leaf {
+  color: var(--tele-sb-matcha, #8CB84A);
+  animation: telePetalFloat var(--atmo-dur, 7.6s) ease-in-out infinite alternate;
+}
+
+.tele-atmo-orb {
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--emerald) 0%, transparent 72%);
+  animation: teleOrbBreathe var(--atmo-dur, 6.5s) ease-in-out infinite;
+}
+
+.tele-atmo-orbit {
+  border-radius: 50%;
+  border: 1px dashed rgba(129, 140, 248, 0.22);
+  animation: teleOrbitSpin var(--atmo-dur, 64s) linear infinite;
+}
+
+.tele-atmo-sunbeam {
+  width: 140px;
+  height: 75vh;
+  top: -12vh;
+  transform-origin: top left;
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.22) 0%, rgba(251, 191, 36, 0) 88%);
+  animation: teleSunbeamPulse var(--atmo-dur, 8s) ease-in-out infinite;
+}
+
+/* Audio-Reactive Equalizer Aura (Topbar & Companion) */
+@keyframes teleEqBar1 {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+@keyframes teleEqBar2 {
+  0%, 100% { transform: scaleY(0.92); }
+  45% { transform: scaleY(0.28); }
+  80% { transform: scaleY(1); }
+}
+@keyframes teleEqBar3 {
+  0%, 100% { transform: scaleY(0.45); }
+  35% { transform: scaleY(1); }
+  75% { transform: scaleY(0.3); }
+}
+
+.tele-mini-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+  padding: 0 3px;
+  opacity: 0;
+  transform: scale3d(0.85, 0.85, 1);
+  transition: opacity 180ms ease, transform 200ms var(--tele-ease-overshoot);
+  pointer-events: none;
+}
+
+.tele-mini-eq i {
+  display: block;
+  width: 2.6px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--emerald);
+  transform-origin: bottom center;
+  transform: scaleY(0.3);
+}
+
+html[data-world="studychill-storybook"] .tele-mini-eq i {
+  background: #13213B;
+}
+html[data-world="studychill-storybook"][data-theme="dark"] .tele-mini-eq i {
+  background: #F5C451;
+}
+
+html.is-tele-audio-playing .tele-mini-eq {
+  opacity: 1;
+  transform: scale3d(1, 1, 1);
+}
+
+html.is-tele-audio-playing .tele-mini-eq i:nth-child(1) {
+  animation: teleEqBar1 520ms ease-in-out infinite;
+}
+html.is-tele-audio-playing .tele-mini-eq i:nth-child(2) {
+  animation: teleEqBar2 440ms ease-in-out infinite;
+}
+html.is-tele-audio-playing .tele-mini-eq i:nth-child(3) {
+  animation: teleEqBar3 580ms ease-in-out infinite;
+}
+
+html.is-tele-audio-playing #topVoiceStudioQuickBtn {
+  box-shadow: 0 0 0 2px var(--emerald), 0 6px 18px -4px var(--tele-glow-indigo) !important;
+}
+
+/* 100% CPU/GPU Zero-Cost Auto-Freeze When Hero Scrolled Away or Tab Hidden */
+html.is-ambient-paused .tele-atmo-item,
+html.is-ambient-paused .world-hero-bg-photo,
+html.is-ambient-paused #quickAddModalBtn::after,
+html.is-ambient-paused #toggleTimerRunBtn::after,
+html.is-ambient-paused .hero-launch-btn::after,
+html.is-ambient-paused .sb-xp-fill::after {
+  animation-play-state: paused !important;
+}
+
+/* =========================================================================
+   6. HẠNG MỤC 4 — LIVING COMPANION 2.0 (CURSOR PET LERP + 24/7 STAGE)
+   ========================================================================= */
+
+/* 6.1. Tier 1: Mini Cursor Pet & Click Fireworks */
+#teleCursorPet {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  pointer-events: none !important;
+  user-select: none;
+  z-index: 9994;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.22));
+}
+
+#teleCursorPet.is-active {
+  opacity: 1;
+}
+
+#teleCursorPet.is-hover-interactive .tele-cursor-pet-inner {
+  transform: translate3d(0, -4px, 0) scale3d(1.1, 1.1, 1);
+}
+
+.tele-cursor-pet-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 180ms var(--tele-ease-overshoot);
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  #teleCursorPet {
+    display: none !important;
+  }
+}
+
+/* Ink-Rimmed Click Fireworks */
+@keyframes teleSparkBurst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(0.45, 0.45, 1) rotate(0deg);
+  }
+  65% {
+    opacity: 0.95;
+    transform: translate3d(calc(var(--dx) * 0.85), calc(var(--dy) * 0.85), 0) scale3d(1.08, 1.08, 1) rotate(75deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0) scale3d(0.15, 0.15, 1) rotate(140deg);
+  }
+}
+
+.tele-cursor-spark {
+  position: fixed;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: var(--spark-color, #7C9BFF);
+  border: 1.4px solid #13213B;
+  pointer-events: none !important;
+  z-index: 9996;
+  will-change: transform, opacity;
+  animation: teleSparkBurst 440ms var(--tele-ease-expo) forwards;
+}
+
+.tele-cursor-spark.is-star {
+  border-radius: 3px;
+  transform-origin: center;
+}
+
+/* 6.2. Tier 2: 24/7 Sanctuary Roaming & Docked Companion Stage */
+#teleCompanionStage {
+  position: fixed;
+  right: 18px;
+  bottom: 76px;
+  width: 72px;
+  height: 72px;
+  z-index: 1945;
+  user-select: none;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 220ms ease;
+}
+
+#teleCompanionStage.is-hidden-mode {
+  display: none !important;
+}
+
+#teleCompanionStage.is-minimized {
+  width: 44px;
+  height: 44px;
+}
+
+@media (max-width: 600px) {
+  #teleCompanionStage:not(.is-user-placed) {
+    right: 12px;
+    bottom: 112px;
+  }
+  #teleCompanionStage {
+    width: 48px;
+    height: 48px;
+  }
+  #teleCompanionStage .tele-companion-pedestal {
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+  }
+  #teleCompanionStage .tele-companion-actor-slot svg {
+    width: 36px !important;
+    height: 36px !important;
+  }
+}
+
+.tele-companion-roam-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transform: translate3d(var(--roam-x, 0px), var(--roam-y, 0px), 0) scaleX(var(--roam-flip, 1));
+  transition: transform 1400ms var(--tele-ease-smooth);
+}
+
+#teleCompanionStage.is-dragging .tele-companion-roam-track {
+  transition: none !important;
+  transform: none !important;
+}
+
+.tele-companion-pedestal {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 22px;
+  background: var(--bg-surface, #FFFDF8);
+  border: 2px solid var(--border, #13213B);
+  box-shadow: 0 5px 0 var(--tele-btn-shadow-color), 0 12px 26px -6px rgba(15, 23, 42, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  transition:
+    transform var(--tele-dur-fast) var(--tele-ease-overshoot),
+    box-shadow var(--tele-dur-fast) ease,
+    border-color var(--tele-dur-fast) ease;
+}
+
+#teleCompanionStage.is-minimized .tele-companion-pedestal {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+}
+
+html[data-world="studychill-storybook"] .tele-companion-pedestal {
+  background: var(--bg-surface);
+  border: 2px solid var(--tele-sb-ink);
+  box-shadow: 0 5px 0 var(--tele-sb-shadow);
+}
+
+.tele-companion-pedestal:hover {
+  transform: translate3d(0, -3px, 0);
+}
+
+#teleCompanionStage.is-dragging .tele-companion-pedestal {
+  cursor: grabbing;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.32), 0 0 0 2.5px var(--emerald);
+}
+
+.tele-companion-actor-slot {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible !important;
+}
+
+#teleCompanionStage.is-minimized .tele-companion-actor-slot {
+  width: 34px;
+  height: 34px;
+}
+
+/* Quick Gear Trigger on Companion Stage */
+.tele-companion-gear-btn {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--bg-surface, #FFFFFF);
+  color: var(--text, #13213B);
+  border: 1.6px solid var(--border, #13213B);
+  box-shadow: 0 2px 0 var(--tele-btn-shadow-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale3d(0.8, 0.8, 1);
+  transition: opacity 160ms ease, transform 180ms var(--tele-ease-overshoot);
+  z-index: 4;
+}
+
+#teleCompanionStage:hover .tele-companion-gear-btn,
+#teleCompanionStage.is-menu-open .tele-companion-gear-btn,
+.tele-companion-gear-btn:focus-visible {
+  opacity: 1;
+  transform: scale3d(1, 1, 1);
+}
+
+/* Audio Floating Notes & Equalizer Badge Above Companion */
+@keyframes teleMusicNoteFloat {
+  0% { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.75) rotate(-8deg); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(10px, -22px, 0) scale(1.1) rotate(12deg); }
+}
+
+.tele-companion-audio-badge {
+  position: absolute;
+  top: -12px;
+  left: -8px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: var(--bg-surface, #FFFDF8);
+  border: 1.6px solid var(--border, #13213B);
+  box-shadow: 0 2px 0 var(--tele-btn-shadow-color);
+  display: none;
+  align-items: center;
+  gap: 3px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+html.is-tele-audio-playing .tele-companion-audio-badge {
+  display: inline-flex;
+}
+
+.tele-companion-music-note {
+  position: absolute;
+  top: -16px;
+  right: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--emerald);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.is-tele-audio-playing .tele-companion-music-note {
+  animation: teleMusicNoteFloat 1.9s ease-out infinite;
+}
+
+/* Comic Speech Bubble (.tele-mascot-bubble) */
+.tele-mascot-bubble {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  right: 0;
+  width: max-content;
+  max-width: 242px;
+  padding: 10px 13px;
+  border-radius: 16px;
+  background: var(--bg-surface, #FFFDF8);
+  color: var(--text, #13213B);
+  border: 2px solid var(--tele-sb-ink, var(--border, #13213B));
+  box-shadow: 0 4px 0 var(--tele-btn-shadow-color), 0 12px 24px -6px rgba(15, 23, 42, 0.22);
+  font-size: 12.2px;
+  font-weight: 600;
+  line-height: 1.45;
+  pointer-events: auto;
+  z-index: 6;
+  transform-origin: bottom right;
+  animation: teleBubbleOvershootIn 320ms var(--tele-ease-overshoot) both;
+}
+
+#teleCompanionStage.align-left .tele-mascot-bubble {
+  right: auto;
+  left: 0;
+  transform-origin: bottom left;
+}
+
+.tele-mascot-bubble.is-hiding {
+  animation: teleGracefulExit 170ms var(--tele-ease-expo) forwards;
+}
+
+.tele-mascot-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  right: 22px;
+  width: 14px;
+  height: 14px;
+  background: var(--bg-surface, #FFFDF8);
+  border-right: 2px solid var(--tele-sb-ink, var(--border, #13213B));
+  border-bottom: 2px solid var(--tele-sb-ink, var(--border, #13213B));
+  transform: rotate(45deg);
+}
+
+#teleCompanionStage.align-left .tele-mascot-bubble::after {
+  right: auto;
+  left: 22px;
+}
+
+.tele-mascot-bubble-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--emerald);
+  margin-bottom: 3px;
+}
+
+html[data-world="studychill-storybook"][data-theme="light"] .tele-mascot-bubble-kicker {
+  color: #B45309;
+}
+
+@keyframes teleBubbleOvershootIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale3d(0.76, 0.76, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+/* Quick 1-Tap Mascot & 21-Outfit Wardrobe Popover */
+.tele-companion-popover {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  right: 0;
+  width: 304px;
+  max-height: min(440px, 76vh);
+  overflow-y: auto;
+  padding: 13px;
+  border-radius: 18px;
+  background: var(--bg-surface, #FFFDF8);
+  color: var(--text, #13213B);
+  border: 2px solid var(--tele-sb-ink, var(--border, #13213B));
+  box-shadow: 0 6px 0 var(--tele-btn-shadow-color), 0 20px 44px rgba(15, 23, 42, 0.32);
+  z-index: 2200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform-origin: bottom right;
+  animation: teleModalCardPop 240ms var(--tele-ease-overshoot) both;
+}
+
+#teleCompanionStage.align-left .tele-companion-popover {
+  right: auto;
+  left: 0;
+  transform-origin: bottom left;
+}
+
+#teleCompanionStage.open-down .tele-companion-popover,
+#teleCompanionStage.open-down .tele-mascot-bubble {
+  bottom: auto;
+  top: calc(100% + 14px);
+}
+
+#teleCompanionStage.open-down .tele-mascot-bubble::after {
+  bottom: auto;
+  top: -9px;
+  transform: rotate(-135deg);
+}
+
+.tele-cp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1.5px dashed var(--border);
+}
+
+.tele-cp-head strong {
+  font-size: 12.6px;
+  font-weight: 800;
+}
+
+.tele-cp-sec-lbl {
+  font-size: 10.6px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.tele-cp-mascot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.tele-cp-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 6px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 11.4px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms var(--tele-ease-overshoot), border-color 140ms ease, background-color 140ms ease;
+}
+
+.tele-cp-chip-btn:hover {
+  transform: translate3d(0, -1.5px, 0);
+  border-color: var(--emerald);
+}
+
+.tele-cp-chip-btn.active {
+  background: var(--emerald);
+  color: #FFFFFF;
+  border-color: var(--emerald);
+}
+
+html[data-world="studychill-storybook"] .tele-cp-chip-btn.active {
+  background: var(--tele-sb-honey);
+  color: #13213B;
+  border-color: #13213B;
+  box-shadow: 0 2px 0 var(--tele-sb-shadow);
+}
+
+.tele-cp-wardrobe-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.tele-cp-outfit-btn {
+  height: 32px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-elevated);
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 140ms var(--tele-ease-overshoot), border-color 140ms ease;
+}
+
+.tele-cp-outfit-btn:hover {
+  transform: scale3d(1.1, 1.1, 1);
+  border-color: var(--emerald);
+}
+
+.tele-cp-outfit-btn.active {
+  background: var(--accent-soft, rgba(75, 107, 251, 0.18));
+  border: 2px solid var(--emerald);
+}
+
+html[data-world="studychill-storybook"] .tele-cp-outfit-btn.active {
+  background: var(--tele-sb-honey);
+  border: 2px solid #13213B;
+}
+
+.tele-cp-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tele-cp-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.6px;
+  font-weight: 700;
+}
+
+/* Mobile & iOS PWA Safe Area Placement for Companion Stage */
+@media (max-width: 900px) {
+  #teleCompanionStage:not(.is-user-placed) {
+    right: 12px !important;
+    bottom: calc(132px + env(safe-area-inset-bottom, 12px)) !important;
+    width: 58px;
+    height: 58px;
+  }
+  #teleCompanionStage:not(.is-user-placed) .tele-companion-pedestal {
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+  }
+  #teleCompanionStage:not(.is-user-placed) .tele-companion-actor-slot {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* =========================================================================
+   7. EXISTING STUDIO POLISH & MASCOT OVERFLOW SAFETY PRESERVED
+   ========================================================================= */
+.sb-xp-fill {
+  position: relative;
+  overflow: hidden;
+  transition: width 650ms var(--tele-ease-smooth);
+}
+
+@keyframes teleXpShimmer {
+  0% { transform: translate3d(-100%, 0, 0); }
+  100% { transform: translate3d(220%, 0, 0); }
+}
+
+.sb-xp-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: translate3d(-100%, 0, 0);
+  animation: teleXpShimmer 3.8s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes teleHeroKenBurns {
+  0% { transform: scale3d(1.01, 1.01, 1); }
+  50% { transform: scale3d(1.055, 1.055, 1) translate3d(-0.8%, -0.5%, 0); }
+  100% { transform: scale3d(1.01, 1.01, 1); }
+}
+
+.world-hero-bg-photo {
+  will-change: transform;
+  animation: teleHeroKenBurns 26s ease-in-out infinite;
+}
+
+.fc-stage-wrap {
+  perspective: 1600px;
+}
+
+.fc-3d-card {
+  transition: transform 540ms var(--tele-ease-smooth) !important;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@keyframes teleRippleWave {
+  from {
+    opacity: 0.42;
+    transform: translate(-50%, -50%) scale3d(0.15, 0.15, 1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale3d(2.4, 2.4, 1);
+  }
+}
+
+.tele-click-ripple {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, transparent 72%);
+  pointer-events: none;
+  animation: teleRippleWave 480ms var(--tele-ease-smooth) forwards;
+  z-index: 3;
+}
+
+@keyframes teleBarRise {
+  from { transform: scaleY(0.12); opacity: 0.35; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+.tele-streak-bar {
+  transform-origin: bottom center;
+  animation: teleBarRise 520ms var(--tele-ease-overshoot) both;
+}
+
+.sb-logo-glow,
+.popup-mascot-mount,
+.sp-mascot-slot,
+.sb-streak-mascot-slot,
+.tele-cl-mascot-slot,
+.smart-timer-mascot-box,
+.tele-tts-mascot-companion,
+.tele-empty-mascot-wrap {
+  overflow: visible !important;
+}
+
+.tele-empty-mascot-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tele-corner-lookup-root.is-free-positioned {
+  right: auto !important;
+  bottom: auto !important;
+}
+.tele-corner-lookup-root.is-dragging-fab .tele-corner-lookup-fab {
+  cursor: grabbing !important;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.34), 0 0 0 2px var(--emerald) !important;
+}
+.tele-corner-lookup-root.drawer-align-left {
+  align-items: flex-start !important;
+}
+.tele-corner-lookup-root.drawer-open-down {
+  flex-direction: column-reverse !important;
+}
+
+/* =========================================================================
+   8. STRICT PREFERS-REDUCED-MOTION ACCESSIBILITY COMPLIANCE
+   ========================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  #teleCursorPet,
+  .tele-cursor-spark,
+  .tele-ambient-stage-v2 {
+    display: none !important;
+  }
+  .world-hero-bg-photo,
+  #quickAddModalBtn::after,
+  #toggleTimerRunBtn::after,
+  .hero-launch-btn::after {
+    animation: none !important;
+  }
+  .pastel-feature-card,
+  .tele-companion-roam-track {
+    transform: none !important;
+  }
+}

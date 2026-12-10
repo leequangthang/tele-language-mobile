@@ -1,0 +1,143 @@
+{
+  "manifest_version": 3,
+  "name": "Tele Language",
+  "short_name": "Tele Language",
+  "version": "6.0.5",
+  "description": "Tele Language v1.2 (Build 6.0.5 Flagship Verified) – 5 Ngôn ngữ độc lập 6 Bậc (Anh • Trung • Hàn • Đức • Nhật), Phòng thu TTS 24kHz 6 giọng Việt, Từ vựng 6 Chế độ & Đề 45p.",
+  "author": "Lee Quang Thang (thang13108@gmail.com)",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "scripting",
+    "alarms",
+    "notifications",
+    "sidePanel",
+    "declarativeNetRequestWithHostAccess",
+    "declarativeNetRequest",
+    "offscreen",
+    "tabCapture"
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "host_permissions": [
+    "https://*.supabase.co/*",
+    "https://translate.googleapis.com/*",
+    "https://api.dictionaryapi.dev/*",
+    "https://api.datamuse.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.mymemory.translated.net/*",
+    "https://*.bing.com/*",
+    "https://speech.platform.bing.com/*",
+    "https://api.openai.com/*",
+    "https://nominatim.openstreetmap.org/*",
+    "https://commons.wikimedia.org/*",
+    "https://en.wikipedia.org/*",
+    "https://www.google.com/*",
+    "https://unsplash.com/*",
+    "https://api.unsplash.com/*",
+    "https://www.pinterest.com/*",
+    "https://wallhaven.cc/*",
+    "https://www.reddit.com/*",
+    "*://*.youtube.com/*",
+    "*://*.netflix.com/*",
+    "*://*.ted.com/*",
+    "*://*.coursera.org/*",
+    "wss://speech.platform.bing.com/*",
+    "wss://*.bing.com/*",
+    "https://api.msedgeservices.com/*",
+    "wss://api.msedgeservices.com/*",
+    "https://drive.google.com/*",
+    "https://clients5.google.com/*",
+    "https://cdn.jsdelivr.net/*",
+    "https://i.ytimg.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; frame-src 'self' https://www.google.com https://maps.google.com; connect-src 'self' https: wss:;"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Tele Language v1.2 — Stability & Release Edition",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-master-power": {
+      "suggested_key": {
+        "default": "Alt+Shift+H",
+        "mac": "Alt+Shift+H"
+      },
+      "description": "Bật/tắt nguồn Tele Language"
+    },
+    "toggle-phrase-chunking": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Alt+Shift+S"
+      },
+      "description": "Bật/tắt tách cụm từ & cấu trúc phụ đề"
+    },
+    "toggle-quick-translate": {
+      "suggested_key": {
+        "default": "Alt+Shift+T",
+        "mac": "Alt+Shift+T"
+      },
+      "description": "Dịch nhanh trang Web hoặc phụ đề"
+    },
+    "save-hovered-vocab": {
+      "suggested_key": {
+        "default": "Alt+Shift+D",
+        "mac": "Alt+Shift+D"
+      },
+      "description": "Lưu nhanh từ đang trỏ chuột vào kho SM-2"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.netflix.com/*",
+        "*://*.ted.com/*",
+        "*://*.coursera.org/*",
+        "https://drive.google.com/*"
+      ],
+      "js": [
+        "content_bootstrap.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "styles_injected.css",
+        "icons/icon48.png",
+        "icons/blaze48.png"
+      ],
+      "matches": [
+        "https://*/*",
+        "http://*/*",
+        "file:///*"
+      ],
+      "use_dynamic_url": true
+    }
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*",
+    "file:///*"
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8aGMQcTUpfuPGfJop4Sl9q/+VovWtQOokO/W9lSYibVe1kLI292VnzngAVSHhXQkOXGLjqNhG1SJQ/7MfjTgXn7O4YvxfPNvDjVElwhpf/UAde8MNRYb9qCo0VC8tSMJXQ+V9KXjljJkpQYqWBAAggCGxTbWuZQmLMo4XR7AkctjWI2p0rfrQf+pLz3/0jxo1MZcQQU/yNg/LcCctz0ENH5raUhgCHbQZ11iP39J3FSfmlFdzwoNoUjpv55+AMs1211PTVamiqMNTyJhNvBnMM+IO4ESJ5O/K2Z1P0z8hZVv/mYUyG2ed6sFpp4gGYOpPmO4lzJu1J2MDdBFyaihnwIDAQAB",
+  "version_name": "1.2 — Stability & Release Edition"
+}

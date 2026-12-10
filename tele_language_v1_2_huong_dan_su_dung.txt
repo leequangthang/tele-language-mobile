@@ -1,0 +1,133 @@
+================================================================================
+TELE LANGUAGE v1.2 (BUILD 6.0.5 — STABILITY & RELEASE EDITION)
+GIỚI THIỆU, CÀI ĐẶT & HƯỚNG DẪN SỬ DỤNG
+================================================================================
+
+1. GIỚI THIỆU VỀ TIỆN ÍCH
+--------------------------------------------------------------------------------
+Tele Language v1.2 (Build 6.0.5) là hệ sinh thái học đa ngôn ngữ chạy trực tiếp
+dưới dạng Tiện ích trình duyệt (Chrome, Edge, Brave, Cốc Cốc) và ứng dụng Web/PWA,
+kết hợp học thụ động qua phụ đề video với không gian luyện tập chủ động theo
+thuật toán lặp lại ngắt quãng SM-2.
+
+Các tính năng nổi bật:
+- 5 ngôn ngữ độc lập x 6 bậc trình độ:
+  + Tiếng Anh (EN)  : CEFR A1-A2 -> B1 -> B2 -> C1
+  + Tiếng Trung (ZH): HSK 1-2 -> HSK 3 -> HSK 4 -> HSK 5-6
+  + Tiếng Hàn (KO)  : TOPIK Cấp 1-2 -> Cấp 3 -> Cấp 4 -> Cấp 5-6
+  + Tiếng Đức (DE)  : Goethe A1-A2 -> B1 -> B2 -> C1
+  + Tiếng Nhật (JA) : JLPT N5 -> N4 -> N3 -> N2-N1
+  Tiến độ, lộ trình và kho thẻ của mỗi ngôn ngữ được lưu tách biệt hoàn toàn.
+
+- Phụ đề song ngữ trên Web & Video:
+  Tự động kích hoạt trên YouTube, Netflix, TED, Coursera và Google Drive (có
+  thể cấp quyền thêm cho các trang web khác). Hỗ trợ tách cụm từ, tra từ 0ms tại
+  chỗ, nghe phát âm và lưu thẳng vào kho thẻ SM-2. Tiện ích tự động loại trừ
+  các trang ngân hàng và trang nhạy cảm.
+
+- Không gian học Studio 6 trụ cột:
+  [1] Hôm nay: Phiên học 6 bước hằng ngày, chuỗi ngày học (Streak/XP), sổ lỗi
+      cần khắc phục và đồng hồ Pomodoro kèm chuông báo.
+  [2] Khoá học & Kỹ năng: Nghe chép chính tả & Shadowing, lộ trình A1-C1, Trung
+      tâm Ngữ pháp kèm kệ đề thi chuẩn 45 phút (LemmaQuiz), luyện viết câu và
+      Dịch song song thời gian thực.
+  [3] Từ vựng & Phát âm IPA: Kho thẻ SM-2 cá nhân, Vocab Mastery Studio 6 chế
+      độ (Bảng từ, Lướt thẻ, Điền từ, Từ dễ nhầm, Nghe & Gõ, Viết câu) kèm
+      hình minh họa WebP, tách từ tạo truyện chêm, bảng 44+ âm IPA tương tác
+      và trò chơi luyện gõ phản xạ WPM.
+  [4] Đọc & Video lưu: Phòng thu đọc văn bản TTS 24kHz không giới hạn từ với
+      6 giọng tiếng Việt (Ngọc Huyền, Hân Quyên, Hoài My, Minh Quân, Minh Khôi,
+      Nam Minh) cùng 7 sắc thái cảm xúc; đọc sách song ngữ 2 cột và kho 216
+      video bài học chọn lọc (120 Anh, 24 Trung, 24 Hàn, 24 Đức, 24 Nhật).
+  [5] Bản đồ Khám phá: Bản đồ Leaflet tương tác địa danh Việt Nam (khẳng định
+      chủ quyền Quần đảo Hoàng Sa - Đà Nẵng và Quần đảo Trường Sa - Khánh Hòa)
+      cùng các địa danh thế giới.
+  [6] Cài đặt & Cá nhân hoá: Giao diện StudyChill Storybook (Ban ngày / Ban
+      đêm), thời tiết GPU, Living Companion 24/24 (6 linh thú đất sét, 21 phụ
+      kiện, thú cưng theo trỏ chuột), sao lưu/khôi phục JSON và đồng bộ tùy chọn.
+
+- Bảo mật & Bản quyền:
+  Tuân thủ chuẩn Manifest V3 (CSP script-src 'self'), dữ liệu ưu tiên lưu cục
+  bộ trên thiết bị và được niêm phong toàn vẹn bằng chữ ký số RSA-2048
+  (COPYRIGHT_SEAL.json, bảo vệ 53 tệp cốt lõi).
+
+
+2. THÔNG TIN TÁC GIẢ
+--------------------------------------------------------------------------------
+- Tác giả        : Lee Quang Thang
+- Email liên hệ  : thang13108@gmail.com
+- Phiên bản      : v1.2 (Build 6.0.5 — Stability & Release Edition)
+
+
+3. CÁCH CÀI ĐẶT
+--------------------------------------------------------------------------------
+A. Cài đặt dưới dạng Tiện ích trình duyệt (Chrome, Edge, Brave, Cốc Cốc)
+  Bước 1: Giải nén tệp Tele-Language-v1.2-Build-6.0.5-Storybook-LivingCompanion.zip
+          vào một thư mục cố định trên máy tính (thư mục chứa tệp manifest.json).
+  Bước 2: Mở trình duyệt, truy cập địa chỉ:
+          - Chrome / Brave / Cốc Cốc : chrome://extensions/
+          - Microsoft Edge           : edge://extensions/
+  Bước 3: Bật công tắc "Chế độ dành cho nhà phát triển" (Developer mode) ở góc
+          trên bên phải.
+  Bước 4: Nhấn nút "Tải tiện ích đã giải nén" (Load unpacked) và chọn đúng thư
+          mục vừa giải nén ở Bước 1.
+  Bước 5: Nhấn biểu tượng mảnh ghép trên thanh công cụ trình duyệt và chọn Ghim
+          (Pin) Tele Language để mở nhanh khi sử dụng.
+
+B. Sử dụng dưới dạng Web / PWA (Máy tính & Điện thoại)
+  Bước 1: Phục vụ thư mục đã giải nén qua HTTP server (ví dụ mở Terminal trong
+          thư mục đó và chạy: python3 -m http.server 8080) hoặc mở đường dẫn
+          web đã triển khai.
+  Bước 2: Truy cập /index.html trên trình duyệt, sau đó chọn "Cài đặt ứng dụng"
+          (Install App) hoặc "Thêm vào màn hình chính" (Add to Home Screen) để
+          sử dụng như một ứng dụng độc lập.
+
+
+4. HƯỚNG DẪN SỬ DỤNG NHANH
+--------------------------------------------------------------------------------
+A. Ba mặt giao diện chính
+  1. Popup nhanh (nhấn vào biểu tượng Tele Language trên thanh công cụ):
+     Bật/tắt phụ đề, chọn nhanh 1 trong 5 giao diện rạp phim, chỉnh cỡ chữ/màu
+     và theo dõi tóm tắt phiên học.
+  2. Thanh bên (Side Panel):
+     Mở song song bên cạnh trang web đang đọc với 5 chế độ: Tra & Đề, Ôn SM-2,
+     Ngữ pháp, Trang này và Dịch song song.
+  3. Studio Workspace toàn màn hình (index.html / flashcards.html):
+     Nhấn nút mở Studio trong Popup hoặc nhấn tổ hợp phím Ctrl + Shift + Y để
+     truy cập trọn vẹn 6 trụ cột học tập.
+
+B. Quy trình học hằng ngày gợi ý
+  1. Chọn ngôn ngữ & bậc học: Ở thanh bên trái Studio, nhấp vào cờ ngôn ngữ
+     đang học và chọn bậc mục tiêu (ví dụ: B1, HSK 4, TOPIK 3, N3).
+  2. Học từ mới & ôn tập SM-2: Vào "Từ vựng & Phát âm -> Bộ từ chọn lọc", học
+     lần lượt theo 6 chế độ (Bảng từ -> Lướt thẻ -> Điền từ -> Từ dễ nhầm ->
+     Nghe & Gõ -> Viết câu), sau đó vào "Kho thẻ SM-2" để ôn các thẻ đến hạn.
+  3. Học thụ động qua Video: Mở YouTube, Netflix, TED hoặc Coursera. Phụ đề
+     song ngữ sẽ tự hiển thị; di chuột vào bất kỳ từ nào để nghe phát âm, xem
+     nghĩa và lưu ngay vào kho thẻ.
+  4. Luyện đề & Phòng thu TTS: Vào "Khoá học & Kỹ năng -> Ngữ pháp" để làm đề
+     45 phút có chấm điểm và giải thích đáp án; vào "Đọc & Video lưu -> Phòng thu
+     TTS" để chuyển văn bản thành giọng đọc 24kHz và tải tệp MP3.
+  5. Sao lưu dữ liệu: Vào mục "Cài đặt & Cá nhân hoá" để xuất tệp JSON sao lưu
+     định kỳ hoặc khôi phục khi chuyển máy.
+
+C. Bảng phím tắt mặc định
+  [Toàn trình duyệt]
+  - Alt + Shift + H : Bật / tắt nguồn Tele Language
+  - Alt + Shift + S : Bật / tắt tách cụm từ & cấu trúc phụ đề
+  - Alt + Shift + T : Dịch nhanh trang web hoặc phụ đề
+  - Alt + Shift + D : Lưu nhanh từ đang trỏ chuột vào kho thẻ SM-2
+
+  [Mở nhanh & Điều hướng trong Studio]
+  - Ctrl + Shift + Y : Mở Studio Workspace
+  - Ctrl + K hoặc /  : Mở ô tìm kiếm & tra từ tức thì 0ms
+  - Ctrl + Q         : Chuyển nhanh ngôn ngữ học
+  - Ctrl + H         : Hôm nay
+  - Ctrl + L         : Khoá học & Kỹ năng
+  - Ctrl + I         : Kho thẻ SM-2
+  - Ctrl + G         : Trung tâm Ngữ pháp
+  - Ctrl + J         : Luyện viết
+  - Ctrl + O         : Đọc sách song ngữ
+  - Ctrl + M         : Bản đồ Khám phá
+  - Ctrl + Y         : Kho Video ngữ cảnh
+================================================================================

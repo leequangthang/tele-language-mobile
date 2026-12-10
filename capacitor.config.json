@@ -1,0 +1,42 @@
+{
+  "appId": "com.leequangthang.telelanguage",
+  "appName": "Tele Language",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "hostname": "appassets.telelanguage.local",
+    "iosScheme": "teleapp",
+    "androidScheme": "https",
+    "allowNavigation": [
+      "*.youtube.com",
+      "*.youtube-nocookie.com",
+      "*.supabase.co",
+      "translate.googleapis.com",
+      "clients5.google.com",
+      "api.dictionaryapi.dev",
+      "api.datamuse.com"
+    ]
+  },
+  "plugins": {
+    "Keyboard": {
+      "resize": "none",
+      "style": "DARK",
+      "resizeOnFullScreen": true
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_tele",
+      "iconColor": "#4B6BFB"
+    }
+  },
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false,
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

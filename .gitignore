@@ -1,0 +1,20 @@
+node_modules/
+.DS_Store
+Thumbs.db
+tests/qa_test_results.json
+
+# Generated duplicate mobile asset bundles (re-created automatically by node tools/sync_mobile_assets.mjs in CI)
+android/app/src/main/assets/public/
+ios/TeleLanguageApp/WebBundle/
+
+# Native build caches & outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+ios/build/
+ios/ipa_stage/
+ios/TeleLanguage.xcodeproj/project.xcworkspace/xcuserdata/
+*.apk
+*.aab
+*.ipa

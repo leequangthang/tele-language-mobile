@@ -1,0 +1,343 @@
+/* =========================================================================
+   Leaflet 1.9.4 Stylesheet (Local MV3 Bundle for Tele Language Sanctuary)
+   CSP-Safe: Zero external url() image dependencies; crisp vector controls
+   ========================================================================= */
+
+.leaflet-container {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background: #d4e6ec;
+  outline: 0;
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+.leaflet-container.leaflet-dragging,
+.leaflet-container:active {
+  cursor: grabbing;
+}
+
+.leaflet-container.leaflet-crosshair {
+  cursor: pointer;
+}
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.leaflet-map-pane {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+}
+
+.leaflet-tile-pane {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.leaflet-tile-level {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.leaflet-tile {
+  width: 256px;
+  height: 256px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  max-width: none !important;
+  max-height: none !important;
+  image-rendering: -webkit-optimize-contrast;
+  opacity: 0;
+  transition: opacity 0.18s linear;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.leaflet-tile.leaflet-tile-loaded {
+  opacity: 1;
+}
+
+.leaflet-overlay-pane {
+  position: absolute;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+}
+
+.leaflet-shadow-pane {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  pointer-events: none;
+}
+
+.leaflet-marker-pane {
+  position: absolute;
+  inset: 0;
+  z-index: 600;
+  pointer-events: none;
+}
+
+.leaflet-tooltip-pane {
+  position: absolute;
+  inset: 0;
+  z-index: 650;
+  pointer-events: none;
+}
+
+.leaflet-popup-pane {
+  position: absolute;
+  inset: 0;
+  z-index: 700;
+  pointer-events: none;
+}
+
+.leaflet-marker-icon {
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.leaflet-div-icon {
+  background: transparent;
+  border: 0;
+}
+
+/* Controls & Corners */
+.leaflet-control-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 800;
+}
+
+.leaflet-top,
+.leaflet-bottom {
+  position: absolute;
+  z-index: 800;
+  pointer-events: none;
+}
+
+.leaflet-top {
+  top: 0;
+}
+
+.leaflet-bottom {
+  bottom: 0;
+}
+
+.leaflet-left {
+  left: 0;
+}
+
+.leaflet-right {
+  right: 0;
+}
+
+.leaflet-control {
+  position: relative;
+  z-index: 800;
+  pointer-events: auto;
+  float: left;
+  clear: both;
+}
+
+.leaflet-right .leaflet-control {
+  float: right;
+}
+
+.leaflet-top .leaflet-control {
+  margin-top: 10px;
+}
+
+.leaflet-bottom .leaflet-control {
+  margin-bottom: 10px;
+}
+
+.leaflet-left .leaflet-control {
+  margin-left: 10px;
+}
+
+.leaflet-right .leaflet-control {
+  margin-right: 10px;
+}
+
+/* Zoom Bar */
+.leaflet-bar {
+  display: flex;
+  flex-direction: column;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid rgba(16, 50, 56, 0.18);
+  box-shadow: 0 6px 18px rgba(8, 24, 30, 0.18);
+  background: rgba(251, 249, 243, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+.leaflet-bar a,
+.leaflet-bar button {
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  color: #103238;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(16, 50, 56, 0.12);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.leaflet-bar a:last-child,
+.leaflet-bar button:last-child {
+  border-bottom: 0;
+}
+
+.leaflet-bar a:hover,
+.leaflet-bar button:hover {
+  background: rgba(217, 78, 40, 0.12);
+  color: #D94E28;
+}
+
+.leaflet-bar a.leaflet-disabled,
+.leaflet-bar button:disabled {
+  opacity: 0.42;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Attribution */
+.leaflet-control-attribution {
+  margin: 0 8px 6px 0 !important;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(251, 249, 243, 0.86);
+  backdrop-filter: blur(6px);
+  color: #355258;
+  font-size: 10px;
+  font-weight: 600;
+  border: 1px solid rgba(16, 50, 56, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.leaflet-control-attribution a {
+  color: #0F6E74;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.leaflet-control-attribution a:hover {
+  text-decoration: underline;
+}
+
+/* Tooltip */
+.leaflet-tooltip {
+  position: absolute;
+  padding: 5px 10px;
+  background: rgba(13, 36, 43, 0.94);
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(4, 15, 20, 0.32);
+  transform: translate3d(-50%, calc(-100% - 12px), 0);
+  transition: opacity 0.14s ease;
+}
+
+.leaflet-tooltip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%);
+  border-width: 5px 5px 0 5px;
+  border-style: solid;
+  border-color: rgba(13, 36, 43, 0.94) transparent transparent transparent;
+}
+
+/* Popup */
+.leaflet-popup {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate3d(-50%, calc(-100% - 16px), 0);
+  z-index: 710;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #FBF9F3;
+  color: #103238;
+  border-radius: 14px;
+  border: 1px solid rgba(16, 50, 56, 0.16);
+  padding: 10px 13px;
+  box-shadow: 0 14px 32px rgba(4, 15, 20, 0.26);
+  min-width: 190px;
+  max-width: 280px;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.leaflet-popup-close-button {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  border: 0;
+  background: transparent;
+  color: #668287;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #D94E28;
+}
+
+.leaflet-popup-tip {
+  width: 12px;
+  height: 12px;
+  background: #FBF9F3;
+  border-right: 1px solid rgba(16, 50, 56, 0.16);
+  border-bottom: 1px solid rgba(16, 50, 56, 0.16);
+  transform: rotate(45deg);
+  margin: -6px auto 0;
+}

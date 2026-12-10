@@ -1,0 +1,138 @@
+name: Build Tele Language Mobile (Android APK & iOS IPA)
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify RSA-2048 Copyright Seal & Sync Mobile Assets
+        run: |
+          node tools/reseal_copyright.mjs --verify
+          node tools/sync_mobile_assets.mjs
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Compile Installable Android APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Rename Android APK Deliverable
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Tele-Language-v1.2-Android.apk
+
+      - name: Upload Android APK to Actions Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tele-Language-v1.2-Android-APK
+          path: Tele-Language-v1.2-Android.apk
+          retention-days: 90
+
+  build-ios:
+    name: Build iOS IPA (App + Safari Web Extension + Action Extension)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify RSA-2048 Copyright Seal & Sync Mobile Assets
+        run: |
+          node tools/reseal_copyright.mjs --verify
+          node tools/sync_mobile_assets.mjs
+
+      - name: Ensure XcodeGen Installed
+        run: which xcodegen || brew install xcodegen
+
+      - name: Generate Xcode Project from project.yml
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build Unsigned iOS App & Extensions for Sideloading (Sideloadly / AltStore)
+        run: |
+          xcodebuild -project ios/TeleLanguage.xcodeproj \
+            -scheme TeleLanguageApp \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath ios/build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            build
+
+      - name: Package Payload into Tele-Language-v1.2-iOS.ipa
+        run: |
+          mkdir -p ios/ipa_stage/Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/TeleLanguageApp.app ios/ipa_stage/Payload/
+          cd ios/ipa_stage
+          zip -qry ../../Tele-Language-v1.2-iOS.ipa Payload
+
+      - name: Upload iOS IPA to Actions Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tele-Language-v1.2-iOS-IPA
+          path: Tele-Language-v1.2-iOS.ipa
+          retention-days: 90
+
+  publish-release:
+    name: Publish Direct-Download GitHub Release (.apk & .ipa)
+    needs: [build-android, build-ios]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Built Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: Tele-Language-v1.2-Android-APK
+
+      - name: Download Built iOS IPA
+        uses: actions/download-artifact@v4
+        with:
+          name: Tele-Language-v1.2-iOS-IPA
+
+      - name: Create or Update GitHub Release v1.2-build.605
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.2-build.605
+          name: "Tele Language Mobile v1.2 (Build 6.0.5 — Android .APK & iOS .IPA)"
+          body: |
+            ### Tele Language Mobile v1.2 (Build 6.0.5 — Stability & Release Edition)
+            - **Android**: Tải trực tiếp **`Tele-Language-v1.2-Android.apk`** về điện thoại Android và nhấn cài đặt ngay.
+            - **iOS / iPadOS**: Tải **`Tele-Language-v1.2-iOS.ipa`** và cài vào iPhone/iPad qua **Sideloadly** hoặc **AltStore** (kèm Safari Web Extension & Action Extension).
+          files: |
+            Tele-Language-v1.2-Android.apk
+            Tele-Language-v1.2-iOS.ipa
+          prerelease: false
+          make_latest: "true"

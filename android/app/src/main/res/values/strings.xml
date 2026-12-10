@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tele Language</string>
+    <string name="process_text_label">Dịch với Tele Language</string>
+    <string name="accessibility_service_label">Tele Language · Chạm để dịch</string>
+    <string name="accessibility_service_description">Cho phép bạn chạm vào từ hoặc câu trên trình duyệt Chrome và các ứng dụng đọc tài liệu để xem nghĩa Tiếng Việt tức thì, nghe phát âm Neural TTS và lưu nhanh vào kho thẻ SM-2. Tự động tắt hoàn toàn trên mọi ứng dụng ngân hàng, ví điện tử và ô nhập mật khẩu.</string>
+</resources>
