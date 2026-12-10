@@ -65,7 +65,7 @@ jobs:
 
   build-ios:
     name: Build iOS IPA (App + Safari Web Extension + Action Extension)
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -93,9 +93,14 @@ jobs:
             -target TeleLanguageApp \
             -configuration Release \
             -sdk iphoneos \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
             SYMROOT="$PWD/ios/build" \
             OBJROOT="$PWD/ios/build/obj" \
             ENABLE_USER_SCRIPT_SANDBOXING=NO \
+            CODE_SIGN_STYLE=Manual \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
@@ -105,6 +110,10 @@ jobs:
       - name: Package Payload into Tele-Language-v1.2-iOS.ipa
         run: |
           APP_PATH=$(find ios/build -name "TeleLanguageApp.app" -type d | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "TeleLanguageApp.app not found!"
+            exit 1
+          fi
           mkdir -p ios/ipa_stage/Payload
           cp -R "$APP_PATH" ios/ipa_stage/Payload/
           cd ios/ipa_stage
