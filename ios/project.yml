@@ -13,7 +13,7 @@ settings:
     SWIFT_VERSION: "5.9"
     GENERATE_INFOPLIST_FILE: NO
     DEVELOPMENT_TEAM: ""
-    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_STYLE: Manual
 
 targets:
   TeleLanguageApp:
@@ -29,6 +29,7 @@ targets:
           - "*.entitlements"
       - path: TeleLanguageApp/WebBundle
         type: folder
+        buildPhase: resources
     info:
       path: TeleLanguageApp/Info.plist
     entitlements:
@@ -41,22 +42,50 @@ targets:
     dependencies:
       - target: TeleLanguageSafariExtension
         embed: true
+        codeSign: false
       - target: TeleLanguageActionExtension
         embed: true
+        codeSign: false
 
   TeleLanguageSafariExtension:
     type: app-extension
     platform: iOS
     sources:
       - path: Shared
-      - path: TeleLanguageSafariExtension
-        excludes:
-          - "Resources"
-          - "Resources/**"
-          - "Info.plist"
-          - "*.entitlements"
-      - path: TeleLanguageSafariExtension/Resources
+      - path: TeleLanguageSafariExtension/SafariWebExtensionHandler.swift
+      - path: TeleLanguageSafariExtension/Resources/core
         type: folder
+        buildPhase: resources
+      - path: TeleLanguageSafariExtension/Resources/fonts
+        type: folder
+        buildPhase: resources
+      - path: TeleLanguageSafariExtension/Resources/icons
+        type: folder
+        buildPhase: resources
+      - path: TeleLanguageSafariExtension/Resources/manifest.json
+        buildPhase: resources
+      - path: TeleLanguageSafariExtension/Resources/COPYRIGHT_SEAL.json
+        buildPhase: resources
+      - path: TeleLanguageSafariExtension/Resources/background.js
+        buildPhase: resources
+      - path: TeleLanguageSafariExtension/Resources/content_bootstrap.js
+        buildPhase: resources
+      - path: TeleLanguageSafariExtension/Resources/content_global.js
+        buildPhase: resources
+      - path: TeleLanguageSafariExtension/Resources/content_media.js
+        buildPhase: resources
+      - path: TeleLanguageSafariExtension/Resources/popup.css
+        buildPhase: resources
+      - path: TeleLanguageSafariExtension/Resources/popup.html
+        buildPhase: resources
+      - path: TeleLanguageSafariExtension/Resources/popup.js
+        buildPhase: resources
+      - path: TeleLanguageSafariExtension/Resources/safari_appgroup_sync.js
+        buildPhase: resources
+      - path: TeleLanguageSafariExtension/Resources/safari_bg_entry.js
+        buildPhase: resources
+      - path: TeleLanguageSafariExtension/Resources/styles_injected.css
+        buildPhase: resources
     info:
       path: TeleLanguageSafariExtension/Info.plist
     entitlements:
